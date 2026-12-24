@@ -1,0 +1,17 @@
+
+DEAL::Sub-test 1: no artificial recoverable errors
+DEAL::0.00000 1.00000 0.00000
+DEAL::0.500000 1.75000 0.750000
+DEAL::1.00000 2.50000 1.50000
+DEAL::mass_preconditioner_setup_called: true
+DEAL::mass_preconditioner_solve_called: true
+DEAL::Sub-test 2: with artificial recoverable errors
+DEAL::0.00000 1.00000 0.00000
+DEAL::Reporting recoverable failure when solving with the mass matrix.
+DEAL::Reporting recoverable failure when solving with the mass matrix.
+DEAL::Reporting recoverable failure when solving with the mass matrix.
+DEAL::0.500000 1.75000 0.750000
+DEAL::1.00000 2.50000 1.50000
+DEAL::mass_preconditioner_setup_called: true
+DEAL::mass_preconditioner_solve_called: true
+DEAL::Sub-test 2 required more timesteps: true

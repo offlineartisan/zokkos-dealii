@@ -1,0 +1,113 @@
+// -----------------------------------------------------------------------------
+//
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+// Copyright (C) 2023 - 2026 by the deal.II authors
+//
+// This file is part of the deal.II library.
+//
+// Detailed license information governing the source code and contributions
+// can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+//
+// -----------------------------------------------------------------------------
+
+
+
+for (S : TRILINOS_SCALARS; MEMORY_SPACE : MEMORY_SPACES)
+  {
+    namespace LinearAlgebra
+    \{
+      namespace TpetraWrappers
+      \{
+        template class SparseMatrix<S, MEMORY_SPACE>;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::reinit(
+          const IndexSet                       &parallel_partitioning,
+          const dealii::DynamicSparsityPattern &sparsity_pattern,
+          const MPI_Comm                        communicator,
+          const bool                            exchange_data);
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::reinit(
+          const IndexSet                       &row_parallel_partitioning,
+          const IndexSet                       &col_parallel_partitioning,
+          const dealii::DynamicSparsityPattern &sparsity_pattern,
+          const MPI_Comm                        communicator,
+          const bool                            exchange_data);
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::reinit(
+          const dealii::DynamicSparsityPattern &);
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::reinit(const dealii::SparsityPattern &);
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::vmult(
+          Vector<S, MEMORY_SPACE>       &dst,
+          const Vector<S, MEMORY_SPACE> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::Tvmult(
+          Vector<S, MEMORY_SPACE>       &dst,
+          const Vector<S, MEMORY_SPACE> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::vmult_add(
+          Vector<S, MEMORY_SPACE>       &dst,
+          const Vector<S, MEMORY_SPACE> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::Tvmult_add(
+          Vector<S, MEMORY_SPACE>       &dst,
+          const Vector<S, MEMORY_SPACE> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::vmult(
+          distributed::Vector<S, MEMORY_SPACE>       &dst,
+          const distributed::Vector<S, MEMORY_SPACE> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::Tvmult(
+          distributed::Vector<S, MEMORY_SPACE>       &dst,
+          const distributed::Vector<S, MEMORY_SPACE> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::vmult_add(
+          distributed::Vector<S, MEMORY_SPACE>       &dst,
+          const distributed::Vector<S, MEMORY_SPACE> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::Tvmult_add(
+          distributed::Vector<S, MEMORY_SPACE>       &dst,
+          const distributed::Vector<S, MEMORY_SPACE> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::vmult(
+          ::dealii::Vector<S>       &dst,
+          const ::dealii::Vector<S> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::Tvmult(
+          ::dealii::Vector<S>       &dst,
+          const ::dealii::Vector<S> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::vmult_add(
+          ::dealii::Vector<S>       &dst,
+          const ::dealii::Vector<S> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::Tvmult_add(
+          ::dealii::Vector<S>       &dst,
+          const ::dealii::Vector<S> &src) const;
+
+        template void
+        SparseMatrix<S, MEMORY_SPACE>::set(const size_type,
+                                           const size_type,
+                                           const size_type *,
+                                           const S *,
+                                           bool);
+      \}
+    \}
+  }

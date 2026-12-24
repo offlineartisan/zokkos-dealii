@@ -1,0 +1,49 @@
+// -----------------------------------------------------------------------------
+//
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+// Copyright (C) 2005 - 2020 by the deal.II authors
+//
+// This file is part of the deal.II library.
+//
+// Detailed license information governing the source code and contributions
+// can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+//
+// -----------------------------------------------------------------------------
+
+
+// test the determinant code
+
+#include <deal.II/base/symmetric_tensor.h>
+
+#include "../tests.h"
+
+
+template <int dim>
+void
+test()
+{
+  SymmetricTensor<2, dim> t;
+  for (unsigned int i = 0; i < dim; ++i)
+    for (unsigned int j = i; j < dim; ++j)
+      t[i][j] = (1. + (i + 1) * (j * 2));
+
+  for (unsigned int i = 0; i < dim; ++i)
+    for (unsigned int j = 0; j < dim; ++j)
+      deallog << i << ' ' << j << ' ' << t[i][j] << std::endl;
+
+  deallog << determinant(t) << std::endl;
+}
+
+
+
+int
+main()
+{
+  initlog();
+  deallog << std::setprecision(3);
+
+  test<2>();
+  test<3>();
+
+  deallog << "OK" << std::endl;
+}

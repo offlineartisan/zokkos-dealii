@@ -1,0 +1,32 @@
+// -----------------------------------------------------------------------------
+//
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+// Copyright (C) 2008 - 2020 by the deal.II authors
+//
+// This file is part of the deal.II library.
+//
+// Detailed license information governing the source code and contributions
+// can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+//
+// -----------------------------------------------------------------------------
+
+
+
+// check ChunkSparsityPattern::row_length
+
+#include "sparsity_pattern_common.h"
+
+int
+main()
+{
+  initlog();
+  deallog << std::setprecision(3) << std::fixed;
+
+  const unsigned int chunk_sizes[] = {1, 2, 4, 5, 7};
+  for (unsigned int i = 0; i < sizeof(chunk_sizes) / sizeof(chunk_sizes[0]);
+       ++i)
+    {
+      chunk_size = chunk_sizes[i];
+      row_length<ChunkSparsityPattern>();
+    }
+}

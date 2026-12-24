@@ -1,0 +1,97 @@
+
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       512
+DEAL::   Number of degrees of freedom: 1536
+DEAL::  0.125000
+DEAL::  17.2949
+DEAL::  0.125000
+DEAL::  17.2949
+DEAL::solution1 and solution2 coincide.
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       512
+DEAL::   Number of degrees of freedom: 3072
+DEAL::  0.125000
+DEAL::  24.3239
+DEAL::  0.125000
+DEAL::  24.3239
+DEAL::solution1 and solution2 coincide.
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       64
+DEAL::   Number of degrees of freedom: 256
+DEAL::  0.176777
+DEAL::  7.04972
+DEAL::  0.176777
+DEAL::  7.04972
+DEAL::solution1 and solution2 coincide.
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       64
+DEAL::   Number of degrees of freedom: 576
+DEAL::  0.176777
+DEAL::  10.4560
+DEAL::  0.176777
+DEAL::  10.4560
+DEAL::solution1 and solution2 coincide.
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       625
+DEAL::   Number of degrees of freedom: 2500
+DEAL::  0.0556543
+DEAL::  23.2688
+DEAL::  0.0556543
+DEAL::  23.2688
+DEAL::solution1 and solution2 coincide.
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       625
+DEAL::   Number of degrees of freedom: 6250
+DEAL::  0.0569772
+DEAL::  37.3269
+DEAL::  0.0569772
+DEAL::  37.3269
+DEAL::solution1 and solution2 coincide.
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       384
+DEAL::   Number of degrees of freedom: 1920
+DEAL::  0.0883883
+DEAL::  19.7309
+DEAL::  0.0883883
+DEAL::  19.7309
+DEAL::solution1 and solution2 coincide.
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       162
+DEAL::   Number of degrees of freedom: 2268
+DEAL::  0.125143
+DEAL::  26.4046
+DEAL::  0.125143
+DEAL::  26.4046
+DEAL::solution1 and solution2 coincide.
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       250
+DEAL::   Number of degrees of freedom: 1500
+DEAL::  0.0683130
+DEAL::  18.0917
+DEAL::  0.0683130
+DEAL::  18.0917
+DEAL::solution1 and solution2 coincide.
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       128
+DEAL::   Number of degrees of freedom: 2304
+DEAL::  0.0883883
+DEAL::  20.0584
+DEAL::  0.0883883
+DEAL::  20.0584
+DEAL::solution1 and solution2 coincide.
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       125
+DEAL::   Number of degrees of freedom: 1000
+DEAL::  0.0683130
+DEAL::  14.7843
+DEAL::  0.0683130
+DEAL::  14.7843
+DEAL::solution1 and solution2 coincide.
+DEAL::Cycle 0:
+DEAL::   Number of active cells:       64
+DEAL::   Number of degrees of freedom: 1728
+DEAL::  0.0883883
+DEAL::  17.8322
+DEAL::  0.0883883
+DEAL::  17.8322
+DEAL::solution1 and solution2 coincide.

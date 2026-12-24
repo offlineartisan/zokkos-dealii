@@ -1,0 +1,109 @@
+// -----------------------------------------------------------------------------
+//
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+// Copyright (C) 2017 - 2020 by the deal.II authors
+//
+// This file is part of the deal.II library.
+//
+// Detailed license information governing the source code and contributions
+// can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+//
+// -----------------------------------------------------------------------------
+
+
+// Test that all of the floating point number traits return the correct
+// information
+
+#include <deal.II/differentiation/ad/ad_number_types.h>
+#include <deal.II/differentiation/ad/sacado_number_types.h>
+
+#include <complex>
+#include <fstream>
+#include <iomanip>
+#include <type_traits>
+
+#include "../tests.h"
+
+namespace AD = Differentiation::AD;
+
+template <typename NumberTraitsType>
+void
+print_info()
+{
+  deallog << "type_code: "
+          << static_cast<std::underlying_type<AD::NumberTypes>::type>(
+               NumberTraitsType::type_code)
+          << std::endl;
+  deallog << "is_taped: " << NumberTraitsType::is_taped << std::endl;
+  deallog << "is_tapeless: " << NumberTraitsType::is_tapeless << std::endl;
+  deallog << "is_real_valued: " << NumberTraitsType::is_real_valued
+          << std::endl;
+  deallog << "is_complex_valued: " << NumberTraitsType::is_complex_valued
+          << std::endl;
+  deallog << "n_supported_derivative_levels: "
+          << NumberTraitsType::n_supported_derivative_levels << std::endl;
+
+  deallog << "is_ad_number: "
+          << AD::is_ad_number<typename NumberTraitsType::ad_type>::value
+          << std::endl;
+  deallog << "is_sacado_number: "
+          << AD::is_sacado_number<typename NumberTraitsType::ad_type>::value
+          << std::endl;
+  deallog << "is_taped_ad_number: "
+          << AD::is_taped_ad_number<typename NumberTraitsType::ad_type>::value
+          << std::endl;
+  deallog
+    << "is_tapeless_ad_number: "
+    << AD::is_tapeless_ad_number<typename NumberTraitsType::ad_type>::value
+    << std::endl;
+}
+
+int
+main()
+{
+  initlog();
+
+  deallog.push("NumberTraits");
+
+  deallog.push("float");
+  print_info<AD::NumberTraits<float, AD::NumberTypes::none>>();
+  deallog.pop();
+
+  deallog.push("std::complex<float>");
+  print_info<AD::NumberTraits<std::complex<float>, AD::NumberTypes::none>>();
+  deallog.pop();
+
+  deallog.push("double");
+  print_info<AD::NumberTraits<double, AD::NumberTypes::none>>();
+  deallog.pop();
+
+  deallog.push("std::complex<double>");
+  print_info<AD::NumberTraits<std::complex<double>, AD::NumberTypes::none>>();
+  deallog.pop();
+
+  deallog.pop(); // NumberTraits
+
+  deallog << std::endl;
+
+  deallog.push("ADNumberTraits");
+
+  deallog.push("float");
+  print_info<AD::ADNumberTraits<float>>();
+  deallog.pop();
+
+  deallog.push("std::complex<float>");
+  print_info<AD::ADNumberTraits<std::complex<float>>>();
+  deallog.pop();
+
+  deallog.push("double");
+  print_info<AD::ADNumberTraits<double>>();
+  deallog.pop();
+
+  deallog.push("std::complex<double>");
+  print_info<AD::ADNumberTraits<std::complex<double>>>();
+  deallog.pop();
+
+  deallog.pop(); // ADNumberTraits
+
+  deallog << "OK" << std::endl;
+}

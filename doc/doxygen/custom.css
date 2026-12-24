@@ -1,0 +1,174 @@
+/*
+ * Set primary color equal to the main webpage. --primary-color is defined
+ * by doxygen-awesome.css; the --dealii-* variables below are our own.
+ *
+ * Colors that differ between light and dark mode are declared here as
+ * variables and overridden in the html.dark-mode block at the end of this
+ * file. doxygen-awesome-darkmode-toggle.js always sets either the light-mode
+ * or the dark-mode class on <html>, so the class selector is sufficient and no
+ * prefers-color-scheme query is needed.
+ */
+html {
+    --primary-color: #546d78;
+
+    --dealii-link-color: #1779c4;
+    --dealii-box-foreground: black;
+    --dealii-box-background: #f9f9f9;
+    --dealii-box-border-color: #aaa;
+    --dealii-table-header-background: #D6E2FA;
+    --dealii-table-header-foreground: #000000;
+}
+
+a:link, a:visited, a:hover, a:focus, a:active {
+    color: var(--dealii-link-color) !important;
+}
+
+/*
+ * Mobile mode: fix '+' and '-' symbols for opening/closing sub-menus in the top navigation bar.
+ */
+@media screen and (max-width: 767px) {
+    .sm-dox a span.sub-arrow:before {
+        display: block;
+        content: '+';
+    }
+
+    .sm-dox a.highlighted span.sub-arrow:before {
+        display: block;
+        content: '-';
+    }
+}
+
+/*
+ * Remove padding around titlebar.
+ */
+#titlearea {
+    width: auto;
+    padding: 0px;
+    background: none;
+    color: var(--header-foreground);
+    border-bottom: none;
+}
+
+table.tutorial {
+    color: var(--dealii-box-foreground);
+    border: 1px solid var(--dealii-box-border-color);
+    background-color: var(--dealii-box-background);
+    padding: 5px;
+    font-size: 95%;
+}
+div.tutorial {
+    color: var(--dealii-box-foreground);
+    border: 1px solid var(--dealii-box-border-color);
+    background-color: var(--dealii-box-background);
+    padding: 50px;
+    font-size: 95%;
+}
+div.doxygen-generated-exception-message {
+    color: var(--dealii-box-foreground);
+    border: 1px solid var(--dealii-box-border-color);
+    background-color: var(--dealii-box-background);
+    padding: 5px;
+    font-size: 95%;
+}
+
+/*
+ * Fix the default table settings to be readable: this overrides the first row
+ * and column background to light blue (instead of dark blue, upon which links
+ * are impossible to read) and the text color to black (instead of white, which
+ * would no longer be visible).
+ */
+table.doxtable th {
+    background-color: var(--dealii-table-header-background);
+    color: var(--dealii-table-header-foreground);
+}
+
+div.image img[src="fe_enriched_1d.png"] {
+    width:500px;
+}
+
+div.image img[src="fe_enriched_h-refinement.png"] {
+    width:500px;
+}
+
+/*
+ * environment for aligning pictures in four columns.
+ */
+.fourcolumn {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-column-gap: 25px;
+  grid-row-gap: 25px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 25px;
+}
+
+/*
+ * environment for aligning pictures in three columns.
+ */
+.threecolumn {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-column-gap: 25px;
+  grid-row-gap: 25px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 25px;
+}
+
+/*
+ * environment for aligning pictures in two columns.
+ */
+.twocolumn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-column-gap: 25px;
+  grid-row-gap: 25px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 25px;
+}
+
+/*
+ * environment for aligning pictures in one column.
+ */
+.onecolumn {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-column-gap: 25px;
+  grid-row-gap: 25px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 25px;
+}
+
+
+/*
+ * environment for code fragments in tutorial comments
+ */
+.CodeFragmentInTutorialComment {
+    /* background-color: #FF33F0; */
+}
+
+/*
+ * Dark mode overrides.
+ */
+html.dark-mode {
+    --primary-color: #8ba3ae;
+
+    --dealii-link-color: #5ca8e2;
+    --dealii-box-foreground: var(--page-foreground-color);
+    --dealii-box-background: #232529;
+    --dealii-box-border-color: #4a4d52;
+    --dealii-table-header-background: #2b3b55;
+    --dealii-table-header-foreground: var(--page-foreground-color);
+}
+
+/*
+ * Formula images generated with USE_MATHJAX = NO have black glyphs on a
+ * transparent background and are not covered by the image inversion rules in
+ * doxygen-awesome.css, so they are inverted here as well.
+ */
+html.dark-mode img.formulaDsp, html.dark-mode img.formulaInl {
+    filter: invert();
+}

@@ -1,0 +1,26 @@
+
+DEAL::Cycle 0:
+DEAL::   Number of active cells      : 700
+DEAL::   Number of degrees of freedom: 3200
+DEAL::   Number of constraints       : 400
+DEAL::   Solved in 10 iterations.
+DEAL::Cycle 1:
+DEAL::   Number of active cells      : 800
+DEAL::   Number of degrees of freedom: 4300
+DEAL::   Number of constraints       : 700
+DEAL::   Solved in 10 iterations.
+DEAL::Cycle 2:
+DEAL::   Number of active cells      : 800
+DEAL::   Number of degrees of freedom: 6300
+DEAL::   Number of constraints       : 1300
+DEAL::   Solved in 10 iterations.
+DEAL::Cycle 3:
+DEAL::   Number of active cells      : 900
+DEAL::   Number of degrees of freedom: 8600
+DEAL::   Number of constraints       : 2000
+DEAL::   Solved in 10 iterations.
+DEAL::Cycle 4:
+DEAL::   Number of active cells      : 1000
+DEAL::   Number of degrees of freedom: 10800
+DEAL::   Number of constraints       : 2700
+DEAL::   Solved in 10 iterations.

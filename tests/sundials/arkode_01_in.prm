@@ -1,0 +1,15 @@
+set Final time                        = 6.28
+set Initial time                      = 0
+set Time interval between each output = 0.05
+
+set Integration accuracy order = 5
+
+subsection Error control
+  set Absolute error tolerance = 1e-09
+  set Relative error tolerance = 1e-08
+end
+
+subsection Running parameters
+  set Initial step size = 0.010000
+  set Minimum step size = 0.000001
+end

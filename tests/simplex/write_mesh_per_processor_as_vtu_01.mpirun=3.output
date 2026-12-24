@@ -1,0 +1,302 @@
+
+DEAL:0:2d::hyper_cube
+<?xml version="1.0"?>
+<!--
+#This file was generated 
+-->
+<VTKFile type="PUnstructuredGrid" version="0.1" byte_order="LittleEndian">
+  <PUnstructuredGrid GhostLevel="0">
+    <PPointData Scalars="scalars">
+    <PDataArray type="Float32" Name="subdomain" format="ascii"/>
+    <PDataArray type="Float32" Name="proc_writing" format="ascii"/>
+    </PPointData>
+    <PPoints>
+      <PDataArray type="Float32" NumberOfComponents="3"/>
+    </PPoints>
+    <Piece Source="file1.proc0000.vtu"/>
+    <Piece Source="file1.proc0001.vtu"/>
+    <Piece Source="file1.proc0002.vtu"/>
+  </PUnstructuredGrid>
+</VTKFile>
+
+<?xml version="1.0" ?> 
+<!-- 
+# vtk DataFile Version 3.0
+#This file was generated 
+-->
+<VTKFile type="UnstructuredGrid" version="0.1" compressor="vtkZLibDataCompressor" byte_order="LittleEndian">
+<UnstructuredGrid>
+<Piece NumberOfPoints="384" NumberOfCells="128" >
+  <Points>
+    <DataArray type="Float32" NumberOfComponents="3" format="binary">
+AQAAAAASAAAAEgAA5AEAAA==eNqNlsF1IzEMQ1UKK5FZikphaSotzz7EGBigtCfvD4IgAPNmxnj8m0P/H3hN+vo0evU9nV74b+bzl48X6afRA695oR86v8wHHP3ffBu9/B0avfMvkZ9zqv5Z/+DjrP/Xvb75P3lfX77nL6/51O+p9chrnvXKfxDHPvFuVP+s34d9rT/lf/QmuLtP1j/4OOudf4n8nFP1z3rkat/OX91MGI55wuiRp+E3/thhGI79h9EjT8OdP+ZPyLkMR/9l9MjL8Bv/pD4V7/pXO3b7Kv+C/gt6W4YX9aP0i/sfvd75F/WpeNe/2rHbV/lj/qR7U7y7T3Xn3f2f/JP6VLzrX+3Y7av8+YYWPAskx0zT6IGX4Vf+2OM0nJ5fUg+8DHf+mL8g/zYc/bfRI//8vR/0zr+ozzR617/csdlX/lx6joR5Fwr4jP0o/aa9xkHv/N+fsU/Fu/7Vjt2+yr/oHSzMu9nNfco7b+7/5F/UZxq961/t2O2r/Ac9H9WmQc9i1IfRqzydXvnzO0AIzs+vMHrkeaEfJr+6MeRJ+mX06v47vfNPkZ9zqv7T7OX2df4F+Rd8LsiPPEm/jB55XuiVfxBfgrv+0+zl9nX+nB97C8HdfZa5Z3f/t/4p8nNO1X+avdy+2v8PZZ2IIA==
+    </DataArray>
+  </Points>
+
+  <Cells>
+    <DataArray type="Int32" Name="connectivity" format="binary">
+AQAAAAAGAAAABgAARwIAAA==eNol02O7HgQAANB3xp1tm3e272zbtm3VbNRWs70aa0bNZs22VeN5nn04P+EEAoFAKEIThrCEIzwRiEgkIhNEFKISjejEICaxiE0c4hKP+CQgIYlITBKSkozkpCAlqUhNGtKSjvRkICOZyEwWspKN7ASTg5zkIjd5yEs+8lOAghSiMEUoSjGKU4KSlCKE0pShLOUoTwUqUonKVKEq1ahODWpSi9rUoS71qE8DGtKIxjShKc1oTgta0orWtKEt7WhPBzrSic50oSvd6E4PetKL3vShL/3ozwAGMojBDGEowxjOCEYyitH8wI+MYSzjGM8EJjKJyUxhKtOYzgxmMovZ/MTPzGEuv/Ar85jPAhayiMUsYSnLWM4KVrKK1axhLetYzwY28hu/s4nNbGEr29jOH/zJDnayi93sYS/72M8BDvIXf3OIwxzhKMc4zglOcorTnOEs5zjPBS5yicv8w79c4SrXuM4NbnKL29zhLve4zwMe8ojHPOEpz3jOC17yite84S3veM8H/uN/PvKJz3zha+B7/lCEJgxhCUd4IhCRSEQmiChEJRrRiUFMYhGbOMQlHvFJQEISkZgkJCUZyUlBSlKRmjSkJR3pyUBGMpGZLGQlG9kJJgc5yUVu8pCXfOSnAAUpRGGKUJRiFKcEJSlFCKUpQ1nKUZ4KVKQSlalCVapRnRrUpBa1qUNd6lGfBjSkEY1pQlOa0ZwWtKQVrWlDW9rRng50pBOd6UJXutGdHvSkF73pQ1/60Z8BDGQQgxnCUL4Bn7GfwQ==
+    </DataArray>
+    <DataArray type="Int32" Name="offsets" format="binary">
+AQAAAAACAAAAAgAA6gAAAA==eNoNwwFEGAEAAMCvlFJKKaWUpimllFJKs5SylFJKKaWUUkoppTSbjRERERERERERETEiIiIiIiIiIiIiou64sCAIIowyxjgTTDLFNDP84ldzzLPAIksss8JvVlljnfU22myr7Xbaba/9DjrsqONOOu2s8/70t3/956JLLrviqmuuu+GmW26746577nvgoUf+99gTTz3z3AsvvfLaG2+9894HH33y2RdfffPdD0NDgiDcSKONNd5Ek0013UyzzDbXfAstttRyK/1utbX+sMEmW2yzwy577HPAIUccc8IpZ5xzwV/+8RPNizXs
+    </DataArray>
+    <DataArray type="UInt8" Name="types" format="binary">
+AQAAAIAAAACAAAAADAAAAA==eNpjZR1YAAChwAKB
+    </DataArray>
+  </Cells>
+  <PointData Scalars="scalars">
+    <DataArray type="Float32" Name="level" format="binary">
+AQAAAAAGAAAABgAAFwAAAA==eNpjYGBwYBjFo3gUj+JRPOIwALbRYAE=
+    </DataArray>
+    <DataArray type="Float32" Name="subdomain" format="binary">
+AQAAAAAGAAAABgAAPQAAAA==eNpjYBgFowAZNNiThhkOkI9JNZ+ebiPV/bS2i1Q3UC1MHJAwLnFi1BBjPql2UWIvtcJhoDBV3AMAJoCq1A==
+    </DataArray>
+    <DataArray type="Float32" Name="level_subdomain" format="binary">
+AQAAAAAGAAAABgAAFAAAAA==eNpjYBgFo2AUjIJRMBIBAAYAAAE=
+    </DataArray>
+    <DataArray type="Float32" Name="proc_writing" format="binary">
+AQAAAAAGAAAABgAAFAAAAA==eNpjYBgFo2AUjIJRMBIBAAYAAAE=
+    </DataArray>
+  </PointData>
+ </Piece>
+ </UnstructuredGrid>
+</VTKFile>
+
+<?xml version="1.0"?>
+<!--
+#This file was generated 
+-->
+<VTKFile type="PUnstructuredGrid" version="0.1" byte_order="LittleEndian">
+  <PUnstructuredGrid GhostLevel="0">
+    <PPointData Scalars="scalars">
+    <PDataArray type="Float32" Name="subdomain" format="ascii"/>
+    <PDataArray type="Float32" Name="proc_writing" format="ascii"/>
+    </PPointData>
+    <PPoints>
+      <PDataArray type="Float32" NumberOfComponents="3"/>
+    </PPoints>
+    <Piece Source="file2.proc0000.vtu"/>
+    <Piece Source="file2.proc0001.vtu"/>
+    <Piece Source="file2.proc0002.vtu"/>
+  </PUnstructuredGrid>
+</VTKFile>
+
+<?xml version="1.0" ?> 
+<!-- 
+# vtk DataFile Version 3.0
+#This file was generated 
+-->
+<VTKFile type="UnstructuredGrid" version="0.1" compressor="vtkZLibDataCompressor" byte_order="LittleEndian">
+<UnstructuredGrid>
+<Piece NumberOfPoints="504" NumberOfCells="168" >
+  <Points>
+    <DataArray type="Float32" NumberOfComponents="3" format="binary">
+AQAAAKAXAACgFwAAfwIAAA==eNqVmNux3DAMQ1UKK5FZikphaSrtTpJJBoIBWtmv3WMsTJG0Hh7j+DxD/37o2iP0j+YFvAzn+5a5Vz36Xk5/3FfoizxL6TGuqX8f/Dmv4zXUq/90epXn3xzjn4I7/8fE4+J3/o+OIQ1H/zR65GW48+ceO/SCt/4izjZ+4c8xJdZCcK6X0iM/+nZe+FPe0vTSjb+Ks4vf+WP+lSbNs5zkk4bXhX6IOSFpTkjBnX+ZeFz81h8/0/yeZo6a9J+pec0LvfDfzOeb4/OyQfPSi7mo1Q8dv4xvmrlunl7b8H9jaPTOv0T8w8zzw4z3xce3/pivHogX+nbPN8fndON4Sb/FutDp5ZpFHPMp9xugYf3+qK/1p/iPvAnu+pP1Y/b9f+tfIv5t1uVtxstc1bfzVz0ThmM8YfTI0/Abf8xhGI75D6NHnoY7f963/I1zGY7+y+iRl+E3/kn5VLzLv6pjV1/l/9rzY/yCF+VH6Rfnf/R651+UT8W7/Ks6dvVV/rzPxH5TvOtP1edd/3/5J+VT8S7/qo5dfZU/99CCtUByjGkaPfAy/Mof8zgNp/VL6oGX4c6fzwUL5nbF0X8bPXLc3+7/9C/KZxq9y7+sY1NfeV9aR8LshUKcC/bU+k31Gh965//rO+ZT8S7/qo5dfZU/n+PC7M1u+lP2edP/X/5F+Uyjd/lXdezqq/wHrY+qpmHOsEF1D8PzQq/8eQ8QgvP6FUYf4kza6YeJX/VYmLNwUJ8vw+tC7/xTxB/mPUCY8TIfF/oU7xMWvU9Ygifpl9Ev8d6g0yv/IL4Ed/lPUy9XX+fP8WPeQnDXn2X62fX/rX+K+Jd5b7PMeJnXhf6P5w/GivAk
+    </DataArray>
+  </Points>
+
+  <Cells>
+    <DataArray type="Int32" Name="connectivity" format="binary">
+AQAAAOAHAADgBwAA4QIAAA==eNol08MSLAYAALB9tm3btm3btm3btm3btm3brtvM9JBPSCAQCAQhKMEITghCEorQhCEs4QhPBCISichEISrRiE4MYhKL2MQhLvGITwISkojEJCEpyUhOClKSitSkIS3pSE8GMpKJzGQhK9nITg5ykovc5CEv+chPAQpSiMIUoSjFKE4JSlKK0pShLOUoTwUqUonKVKEq1ahODWpSi9rUoS71qE8DGtKIxjShKc1oTgta0orWtKEt7WhPBzrSic50oSvd6E4PetKL3vShL/3ozwAGMojBDGEowxjOCEYyitGMYSzjGM8EJjKJyUxhKtOYzgxmMovZzGEu85jPAhayiMUsYSnLWM4KVrKK1axhLetYzwY2sonNbGEr29jODnayi93sYS/72M8BDnKIwxzhKMc4zglOcorTnOEs5zjPBS5yictc4SrXuM4NbnKL29zhLve4zwMe8ojHPOEpz3jOC17yite84S3veM8HPvKJz3zhK9/4zg9+8ovf+J0/+JO/+Jt/+Dfwf/4gBCUYwQlBSEIRmjCEJRzhiUBEIhGZKEQlGtGJQUxiEZs4xCUe8UlAQhKRmCQkJRnJSUFKUpGaNKQlHenJQEYykZksZCUb2clBTnKRmzzkJR/5KUBBClGYIhSlGMUpQUlKUZoylKUc5alARSpRmSpUpRrVqUFNalGbOtSlHvVpQEMa0ZgmNKUZzWlBS1rRmja0pR3t6UBHOtGZLnSlG93pQU960Zs+9KUf/RnAQAYxmCEMZRjDGcFIRjGaMYxlHOOZwEQmMZkpTGUa05nBTGYxmznMZR7zWcBCFrGYJSxlGctZwUpWsZo1rGUd69nARjaxmS1sZRvb2cFOdrGbPexlH/s5wEEOcZgjHOUYxznBSU5xmjOc5RznucBFLnGZK1zlGte5wU1ucZs73OUe93nAQx7xmCc85RnPecFLXvGaN7zlHe/5wEc+8ZkvfOUb3/nBT37xH/wj+B0=
+    </DataArray>
+    <DataArray type="Int32" Name="offsets" format="binary">
+AQAAAKACAACgAgAAMwEAAA==eNoNwwFoCAEAAMCfRUTWRERkTWRZW5a1RUS0ZdE0TVuTNW1NW1tbW1tbExGRRWSRtUWTtbW1RbRlbdFEWxbR1rRlbdFE1rQ1teKuLjQIgmWucJVhrnGdG9zkFiPc5g6jjDbWOONNdJ8HPOQRk03xuCc86SkzPW22Z83znIUWW2q5lVZ73ote9qrXrfWWd6zzvvU2+sjHNttqu50+84Xd9tjna9/4zkGH/OhnR/ziuBNO+d0f/nLGP87710X/uSQkCJa63JWuNty1rnejm91qpNvd6S5j3O0eE9zrfg962CSPesxU00w3wyzPmGOu+RZYZIllVlhljRe85BWvecOb3vau93xggw9t8oktttnhU5/b5Ut7fWW/bx3wvR/85LCjjvnVSb857U9/O+ucC/4HElhTsA==
+    </DataArray>
+    <DataArray type="UInt8" Name="types" format="binary">
+AQAAAKgAAACoAAAADAAAAA==eNpjZR0aAAAV+wNJ
+    </DataArray>
+  </Cells>
+  <PointData Scalars="scalars">
+    <DataArray type="Float32" Name="level" format="binary">
+AQAAAOAHAADgBwAAHgAAAA==eNpjYKA1aLAfxQOJGRxG8SgexaN4FI88DAA1baeh
+    </DataArray>
+    <DataArray type="Float32" Name="subdomain" format="binary">
+AQAAAOAHAADgBwAARAAAAA==eNpjYGjYzzCKhzEeBaMAGTTYk4YZDpCPSTWfnm4j1f20totUN1AtTByQMC5xYtQQYz6pdlFiL7XCYaAwVdwDAGsbQGs=
+    </DataArray>
+    <DataArray type="Float32" Name="level_subdomain" format="binary">
+AQAAAOAHAADgBwAAFwAAAA==eNpjYBgFo2AUjIJRMApGwXADAAfgAAE=
+    </DataArray>
+    <DataArray type="Float32" Name="proc_writing" format="binary">
+AQAAAOAHAADgBwAAFwAAAA==eNpjYBgFo2AUjIJRMApGwXADAAfgAAE=
+    </DataArray>
+  </PointData>
+ </Piece>
+ </UnstructuredGrid>
+</VTKFile>
+
+
+<?xml version="1.0" ?> 
+<!-- 
+# vtk DataFile Version 3.0
+#This file was generated 
+-->
+<VTKFile type="UnstructuredGrid" version="0.1" compressor="vtkZLibDataCompressor" byte_order="LittleEndian">
+<UnstructuredGrid>
+<Piece NumberOfPoints="384" NumberOfCells="128" >
+  <Points>
+    <DataArray type="Float32" NumberOfComponents="3" format="binary">
+AQAAAAASAAAAEgAA5AEAAA==eNqNlsF1IzEMQ1UKK5FZikphaSotzz7EGBigtCfvD4IgAPNmxnj8m0P/H3hN+vo0evU9nV74b+bzl48X6afRA695oR86v8wHHP3ffBu9/B0avfMvkZ9zqv5Z/+DjrP/Xvb75P3lfX77nL6/51O+p9chrnvXKfxDHPvFuVP+s34d9rT/lf/QmuLtP1j/4OOudf4n8nFP1z3rkat/OX91MGI55wuiRp+E3/thhGI79h9EjT8OdP+ZPyLkMR/9l9MjL8Bv/pD4V7/pXO3b7Kv+C/gt6W4YX9aP0i/sfvd75F/WpeNe/2rHbV/lj/qR7U7y7T3Xn3f2f/JP6VLzrX+3Y7av8+YYWPAskx0zT6IGX4Vf+2OM0nJ5fUg+8DHf+mL8g/zYc/bfRI//8vR/0zr+ozzR617/csdlX/lx6joR5Fwr4jP0o/aa9xkHv/N+fsU/Fu/7Vjt2+yr/oHSzMu9nNfco7b+7/5F/UZxq961/t2O2r/Ac9H9WmQc9i1IfRqzydXvnzO0AIzs+vMHrkeaEfJr+6MeRJ+mX06v47vfNPkZ9zqv7T7OX2df4F+Rd8LsiPPEm/jB55XuiVfxBfgrv+0+zl9nX+nB97C8HdfZa5Z3f/t/4p8nNO1X+avdy+2v8PZZ2IIA==
+    </DataArray>
+  </Points>
+
+  <Cells>
+    <DataArray type="Int32" Name="connectivity" format="binary">
+AQAAAAAGAAAABgAARwIAAA==eNol02O7HgQAANB3xp1tm3e272zbtm3VbNRWs70aa0bNZs22VeN5nn04P+EEAoFAKEIThrCEIzwRiEgkIhNEFKISjejEICaxiE0c4hKP+CQgIYlITBKSkozkpCAlqUhNGtKSjvRkICOZyEwWspKN7ASTg5zkIjd5yEs+8lOAghSiMEUoSjGKU4KSlCKE0pShLOUoTwUqUonKVKEq1ahODWpSi9rUoS71qE8DGtKIxjShKc1oTgta0orWtKEt7WhPBzrSic50oSvd6E4PetKL3vShL/3ozwAGMojBDGEowxjOCEYyitH8wI+MYSzjGM8EJjKJyUxhKtOYzgxmMovZ/MTPzGEuv/Ar85jPAhayiMUsYSnLWM4KVrKK1axhLetYzwY28hu/s4nNbGEr29jOH/zJDnayi93sYS/72M8BDvIXf3OIwxzhKMc4zglOcorTnOEs5zjPBS5yicv8w79c4SrXuM4NbnKL29zhLve4zwMe8ojHPOEpz3jOC17yite84S3veM8H/uN/PvKJz3zha+B7/lCEJgxhCUd4IhCRSEQmiChEJRrRiUFMYhGbOMQlHvFJQEISkZgkJCUZyUlBSlKRmjSkJR3pyUBGMpGZLGQlG9kJJgc5yUVu8pCXfOSnAAUpRGGKUJRiFKcEJSlFCKUpQ1nKUZ4KVKQSlalCVapRnRrUpBa1qUNd6lGfBjSkEY1pQlOa0ZwWtKQVrWlDW9rRng50pBOd6UJXutGdHvSkF73pQ1/60Z8BDGQQgxnCUL4Bn7GfwQ==
+    </DataArray>
+    <DataArray type="Int32" Name="offsets" format="binary">
+AQAAAAACAAAAAgAA6gAAAA==eNoNwwFEGAEAAMCvlFJKKaWUpimllFJKs5SylFJKKaWUUkoppTSbjRERERERERERETEiIiIiIiIiIiIiou64sCAIIowyxjgTTDLFNDP84ldzzLPAIksss8JvVlljnfU22myr7Xbaba/9DjrsqONOOu2s8/70t3/956JLLrviqmuuu+GmW26746577nvgoUf+99gTTz3z3AsvvfLaG2+9894HH33y2RdfffPdD0NDgiDcSKONNd5Ek0013UyzzDbXfAstttRyK/1utbX+sMEmW2yzwy577HPAIUccc8IpZ5xzwV/+8RPNizXs
+    </DataArray>
+    <DataArray type="UInt8" Name="types" format="binary">
+AQAAAIAAAACAAAAADAAAAA==eNpjZR1YAAChwAKB
+    </DataArray>
+  </Cells>
+  <PointData Scalars="scalars">
+    <DataArray type="Float32" Name="level" format="binary">
+AQAAAAAGAAAABgAAFwAAAA==eNpjYGBwYBjFo3gUj+JRPOIwALbRYAE=
+    </DataArray>
+    <DataArray type="Float32" Name="subdomain" format="binary">
+AQAAAAAGAAAABgAAPAAAAA==eNpjYGA4wEA+Rgb01IvLHEoAqe4kVS8x5gwC0GA/ioczZnAYphhXHsSlhlS9xKgnFVNiJlXcAwCaSMWJ
+    </DataArray>
+    <DataArray type="Float32" Name="level_subdomain" format="binary">
+AQAAAAAGAAAABgAAFAAAAA==eNpjYBgFo2AUjIJRMBIBAAYAAAE=
+    </DataArray>
+    <DataArray type="Float32" Name="proc_writing" format="binary">
+AQAAAAAGAAAABgAAFwAAAA==eNpjYGiwZxjFo3gUj+JRPOIwAFnVHpA=
+    </DataArray>
+  </PointData>
+ </Piece>
+ </UnstructuredGrid>
+</VTKFile>
+
+<?xml version="1.0" ?> 
+<!-- 
+# vtk DataFile Version 3.0
+#This file was generated 
+-->
+<VTKFile type="UnstructuredGrid" version="0.1" compressor="vtkZLibDataCompressor" byte_order="LittleEndian">
+<UnstructuredGrid>
+<Piece NumberOfPoints="504" NumberOfCells="168" >
+  <Points>
+    <DataArray type="Float32" NumberOfComponents="3" format="binary">
+AQAAAKAXAACgFwAAfwIAAA==eNqVmNux3DAMQ1UKK5FZikphaSrtTpJJBoIBWtmv3WMsTJG0Hh7j+DxD/37o2iP0j+YFvAzn+5a5Vz36Xk5/3FfoizxL6TGuqX8f/Dmv4zXUq/90epXn3xzjn4I7/8fE4+J3/o+OIQ1H/zR65GW48+ceO/SCt/4izjZ+4c8xJdZCcK6X0iM/+nZe+FPe0vTSjb+Ks4vf+WP+lSbNs5zkk4bXhX6IOSFpTkjBnX+ZeFz81h8/0/yeZo6a9J+pec0LvfDfzOeb4/OyQfPSi7mo1Q8dv4xvmrlunl7b8H9jaPTOv0T8w8zzw4z3xce3/pivHogX+nbPN8fndON4Sb/FutDp5ZpFHPMp9xugYf3+qK/1p/iPvAnu+pP1Y/b9f+tfIv5t1uVtxstc1bfzVz0ThmM8YfTI0/Abf8xhGI75D6NHnoY7f963/I1zGY7+y+iRl+E3/kn5VLzLv6pjV1/l/9rzY/yCF+VH6Rfnf/R651+UT8W7/Ks6dvVV/rzPxH5TvOtP1edd/3/5J+VT8S7/qo5dfZU/99CCtUByjGkaPfAy/Mof8zgNp/VL6oGX4c6fzwUL5nbF0X8bPXLc3+7/9C/KZxq9y7+sY1NfeV9aR8LshUKcC/bU+k31Gh965//rO+ZT8S7/qo5dfZU/n+PC7M1u+lP2edP/X/5F+Uyjd/lXdezqq/wHrY+qpmHOsEF1D8PzQq/8eQ8QgvP6FUYf4kza6YeJX/VYmLNwUJ8vw+tC7/xTxB/mPUCY8TIfF/oU7xMWvU9Ygifpl9Ev8d6g0yv/IL4Ed/lPUy9XX+fP8WPeQnDXn2X62fX/rX+K+Jd5b7PMeJnXhf6P5w/GivAk
+    </DataArray>
+  </Points>
+
+  <Cells>
+    <DataArray type="Int32" Name="connectivity" format="binary">
+AQAAAOAHAADgBwAA4QIAAA==eNol08MSLAYAALB9tm3btm3btm3btm3btm3brtvM9JBPSCAQCAQhKMEITghCEorQhCEs4QhPBCISichEISrRiE4MYhKL2MQhLvGITwISkojEJCEpyUhOClKSitSkIS3pSE8GMpKJzGQhK9nITg5ykovc5CEv+chPAQpSiMIUoSjFKE4JSlKK0pShLOUoTwUqUonKVKEq1ahODWpSi9rUoS71qE8DGtKIxjShKc1oTgta0orWtKEt7WhPBzrSic50oSvd6E4PetKL3vShL/3ozwAGMojBDGEowxjOCEYyitGMYSzjGM8EJjKJyUxhKtOYzgxmMovZzGEu85jPAhayiMUsYSnLWM4KVrKK1axhLetYzwY2sonNbGEr29jODnayi93sYS/72M8BDnKIwxzhKMc4zglOcorTnOEs5zjPBS5yictc4SrXuM4NbnKL29zhLve4zwMe8ojHPOEpz3jOC17yite84S3veM8HPvKJz3zhK9/4zg9+8ovf+J0/+JO/+Jt/+Dfwf/4gBCUYwQlBSEIRmjCEJRzhiUBEIhGZKEQlGtGJQUxiEZs4xCUe8UlAQhKRmCQkJRnJSUFKUpGaNKQlHenJQEYykZksZCUb2clBTnKRmzzkJR/5KUBBClGYIhSlGMUpQUlKUZoylKUc5alARSpRmSpUpRrVqUFNalGbOtSlHvVpQEMa0ZgmNKUZzWlBS1rRmja0pR3t6UBHOtGZLnSlG93pQU960Zs+9KUf/RnAQAYxmCEMZRjDGcFIRjGaMYxlHOOZwEQmMZkpTGUa05nBTGYxmznMZR7zWcBCFrGYJSxlGctZwUpWsZo1rGUd69nARjaxmS1sZRvb2cFOdrGbPexlH/s5wEEOcZgjHOUYxznBSU5xmjOc5RznucBFLnGZK1zlGte5wU1ucZs73OUe93nAQx7xmCc85RnPecFLXvGaN7zlHe/5wEc+8ZkvfOUb3/nBT37xH/wj+B0=
+    </DataArray>
+    <DataArray type="Int32" Name="offsets" format="binary">
+AQAAAKACAACgAgAAMwEAAA==eNoNwwFoCAEAAMCfRUTWRERkTWRZW5a1RUS0ZdE0TVuTNW1NW1tbW1tbExGRRWSRtUWTtbW1RbRlbdFEWxbR1rRlbdFE1rQ1teKuLjQIgmWucJVhrnGdG9zkFiPc5g6jjDbWOONNdJ8HPOQRk03xuCc86SkzPW22Z83znIUWW2q5lVZ73ote9qrXrfWWd6zzvvU2+sjHNttqu50+84Xd9tjna9/4zkGH/OhnR/ziuBNO+d0f/nLGP87710X/uSQkCJa63JWuNty1rnejm91qpNvd6S5j3O0eE9zrfg962CSPesxU00w3wyzPmGOu+RZYZIllVlhljRe85BWvecOb3vau93xggw9t8oktttnhU5/b5Ut7fWW/bx3wvR/85LCjjvnVSb857U9/O+ucC/4HElhTsA==
+    </DataArray>
+    <DataArray type="UInt8" Name="types" format="binary">
+AQAAAKgAAACoAAAADAAAAA==eNpjZR0aAAAV+wNJ
+    </DataArray>
+  </Cells>
+  <PointData Scalars="scalars">
+    <DataArray type="Float32" Name="level" format="binary">
+AQAAAOAHAADgBwAAHgAAAA==eNpjYKA1aLAfxQOJGRxG8SgexaN4FI88DAA1baeh
+    </DataArray>
+    <DataArray type="Float32" Name="subdomain" format="binary">
+AQAAAOAHAADgBwAAQgAAAA==eNpjYGjYzzCKhzFmOEABRgb01IvLHEoAqe4kVS8x5gwC0GA/ioczZnAYphhXHsSlhlS9xKgnFVNiJlXcAwDe41sg
+    </DataArray>
+    <DataArray type="Float32" Name="level_subdomain" format="binary">
+AQAAAOAHAADgBwAAFwAAAA==eNpjYBgFo2AUjIJRMApGwXADAAfgAAE=
+    </DataArray>
+    <DataArray type="Float32" Name="proc_writing" format="binary">
+AQAAAOAHAADgBwAAGgAAAA==eNpjYGiwZxjFo3gUj+JRPIpH8bDCAIIQeBg=
+    </DataArray>
+  </PointData>
+ </Piece>
+ </UnstructuredGrid>
+</VTKFile>
+
+
+
+<?xml version="1.0" ?> 
+<!-- 
+# vtk DataFile Version 3.0
+#This file was generated 
+-->
+<VTKFile type="UnstructuredGrid" version="0.1" compressor="vtkZLibDataCompressor" byte_order="LittleEndian">
+<UnstructuredGrid>
+<Piece NumberOfPoints="384" NumberOfCells="128" >
+  <Points>
+    <DataArray type="Float32" NumberOfComponents="3" format="binary">
+AQAAAAASAAAAEgAA5AEAAA==eNqNlsF1IzEMQ1UKK5FZikphaSotzz7EGBigtCfvD4IgAPNmxnj8m0P/H3hN+vo0evU9nV74b+bzl48X6afRA695oR86v8wHHP3ffBu9/B0avfMvkZ9zqv5Z/+DjrP/Xvb75P3lfX77nL6/51O+p9chrnvXKfxDHPvFuVP+s34d9rT/lf/QmuLtP1j/4OOudf4n8nFP1z3rkat/OX91MGI55wuiRp+E3/thhGI79h9EjT8OdP+ZPyLkMR/9l9MjL8Bv/pD4V7/pXO3b7Kv+C/gt6W4YX9aP0i/sfvd75F/WpeNe/2rHbV/lj/qR7U7y7T3Xn3f2f/JP6VLzrX+3Y7av8+YYWPAskx0zT6IGX4Vf+2OM0nJ5fUg+8DHf+mL8g/zYc/bfRI//8vR/0zr+ozzR617/csdlX/lx6joR5Fwr4jP0o/aa9xkHv/N+fsU/Fu/7Vjt2+yr/oHSzMu9nNfco7b+7/5F/UZxq961/t2O2r/Ac9H9WmQc9i1IfRqzydXvnzO0AIzs+vMHrkeaEfJr+6MeRJ+mX06v47vfNPkZ9zqv7T7OX2df4F+Rd8LsiPPEm/jB55XuiVfxBfgrv+0+zl9nX+nB97C8HdfZa5Z3f/t/4p8nNO1X+avdy+2v8PZZ2IIA==
+    </DataArray>
+  </Points>
+
+  <Cells>
+    <DataArray type="Int32" Name="connectivity" format="binary">
+AQAAAAAGAAAABgAARwIAAA==eNol02O7HgQAANB3xp1tm3e272zbtm3VbNRWs70aa0bNZs22VeN5nn04P+EEAoFAKEIThrCEIzwRiEgkIhNEFKISjejEICaxiE0c4hKP+CQgIYlITBKSkozkpCAlqUhNGtKSjvRkICOZyEwWspKN7ASTg5zkIjd5yEs+8lOAghSiMEUoSjGKU4KSlCKE0pShLOUoTwUqUonKVKEq1ahODWpSi9rUoS71qE8DGtKIxjShKc1oTgta0orWtKEt7WhPBzrSic50oSvd6E4PetKL3vShL/3ozwAGMojBDGEowxjOCEYyitH8wI+MYSzjGM8EJjKJyUxhKtOYzgxmMovZ/MTPzGEuv/Ar85jPAhayiMUsYSnLWM4KVrKK1axhLetYzwY28hu/s4nNbGEr29jOH/zJDnayi93sYS/72M8BDvIXf3OIwxzhKMc4zglOcorTnOEs5zjPBS5yicv8w79c4SrXuM4NbnKL29zhLve4zwMe8ojHPOEpz3jOC17yite84S3veM8H/uN/PvKJz3zha+B7/lCEJgxhCUd4IhCRSEQmiChEJRrRiUFMYhGbOMQlHvFJQEISkZgkJCUZyUlBSlKRmjSkJR3pyUBGMpGZLGQlG9kJJgc5yUVu8pCXfOSnAAUpRGGKUJRiFKcEJSlFCKUpQ1nKUZ4KVKQSlalCVapRnRrUpBa1qUNd6lGfBjSkEY1pQlOa0ZwWtKQVrWlDW9rRng50pBOd6UJXutGdHvSkF73pQ1/60Z8BDGQQgxnCUL4Bn7GfwQ==
+    </DataArray>
+    <DataArray type="Int32" Name="offsets" format="binary">
+AQAAAAACAAAAAgAA6gAAAA==eNoNwwFEGAEAAMCvlFJKKaWUpimllFJKs5SylFJKKaWUUkoppTSbjRERERERERERETEiIiIiIiIiIiIiou64sCAIIowyxjgTTDLFNDP84ldzzLPAIksss8JvVlljnfU22myr7Xbaba/9DjrsqONOOu2s8/70t3/956JLLrviqmuuu+GmW26746577nvgoUf+99gTTz3z3AsvvfLaG2+9894HH33y2RdfffPdD0NDgiDcSKONNd5Ek0013UyzzDbXfAstttRyK/1utbX+sMEmW2yzwy577HPAIUccc8IpZ5xzwV/+8RPNizXs
+    </DataArray>
+    <DataArray type="UInt8" Name="types" format="binary">
+AQAAAIAAAACAAAAADAAAAA==eNpjZR1YAAChwAKB
+    </DataArray>
+  </Cells>
+  <PointData Scalars="scalars">
+    <DataArray type="Float32" Name="level" format="binary">
+AQAAAAAGAAAABgAAFwAAAA==eNpjYGBwYBjFo3gUj+JRPOIwALbRYAE=
+    </DataArray>
+    <DataArray type="Float32" Name="subdomain" format="binary">
+AQAAAAAGAAAABgAAQQAAAA==eNpjYGA4wDAwGBlQyxxizCRGPbXcRoyZxIhT4h4KzG+wR2BapAFam09rjOx+XJhU9aSGCclmOoziUQzDAIHvwJo=
+    </DataArray>
+    <DataArray type="Float32" Name="level_subdomain" format="binary">
+AQAAAAAGAAAABgAAFAAAAA==eNpjYBgFo2AUjIJRMBIBAAYAAAE=
+    </DataArray>
+    <DataArray type="Float32" Name="proc_writing" format="binary">
+AQAAAAAGAAAABgAAFwAAAA==eNpjYGBwYBjFo3gUj+JRPOIwALbRYAE=
+    </DataArray>
+  </PointData>
+ </Piece>
+ </UnstructuredGrid>
+</VTKFile>
+
+<?xml version="1.0" ?> 
+<!-- 
+# vtk DataFile Version 3.0
+#This file was generated 
+-->
+<VTKFile type="UnstructuredGrid" version="0.1" compressor="vtkZLibDataCompressor" byte_order="LittleEndian">
+<UnstructuredGrid>
+<Piece NumberOfPoints="504" NumberOfCells="168" >
+  <Points>
+    <DataArray type="Float32" NumberOfComponents="3" format="binary">
+AQAAAKAXAACgFwAAfwIAAA==eNqVmNux3DAMQ1UKK5FZikphaSrtTpJJBoIBWtmv3WMsTJG0Hh7j+DxD/37o2iP0j+YFvAzn+5a5Vz36Xk5/3FfoizxL6TGuqX8f/Dmv4zXUq/90epXn3xzjn4I7/8fE4+J3/o+OIQ1H/zR65GW48+ceO/SCt/4izjZ+4c8xJdZCcK6X0iM/+nZe+FPe0vTSjb+Ks4vf+WP+lSbNs5zkk4bXhX6IOSFpTkjBnX+ZeFz81h8/0/yeZo6a9J+pec0LvfDfzOeb4/OyQfPSi7mo1Q8dv4xvmrlunl7b8H9jaPTOv0T8w8zzw4z3xce3/pivHogX+nbPN8fndON4Sb/FutDp5ZpFHPMp9xugYf3+qK/1p/iPvAnu+pP1Y/b9f+tfIv5t1uVtxstc1bfzVz0ThmM8YfTI0/Abf8xhGI75D6NHnoY7f963/I1zGY7+y+iRl+E3/kn5VLzLv6pjV1/l/9rzY/yCF+VH6Rfnf/R651+UT8W7/Ks6dvVV/rzPxH5TvOtP1edd/3/5J+VT8S7/qo5dfZU/99CCtUByjGkaPfAy/Mof8zgNp/VL6oGX4c6fzwUL5nbF0X8bPXLc3+7/9C/KZxq9y7+sY1NfeV9aR8LshUKcC/bU+k31Gh965//rO+ZT8S7/qo5dfZU/n+PC7M1u+lP2edP/X/5F+Uyjd/lXdezqq/wHrY+qpmHOsEF1D8PzQq/8eQ8QgvP6FUYf4kza6YeJX/VYmLNwUJ8vw+tC7/xTxB/mPUCY8TIfF/oU7xMWvU9Ygifpl9Ev8d6g0yv/IL4Ed/lPUy9XX+fP8WPeQnDXn2X62fX/rX+K+Jd5b7PMeJnXhf6P5w/GivAk
+    </DataArray>
+  </Points>
+
+  <Cells>
+    <DataArray type="Int32" Name="connectivity" format="binary">
+AQAAAOAHAADgBwAA4QIAAA==eNol08MSLAYAALB9tm3btm3btm3btm3btm3brtvM9JBPSCAQCAQhKMEITghCEorQhCEs4QhPBCISichEISrRiE4MYhKL2MQhLvGITwISkojEJCEpyUhOClKSitSkIS3pSE8GMpKJzGQhK9nITg5ykovc5CEv+chPAQpSiMIUoSjFKE4JSlKK0pShLOUoTwUqUonKVKEq1ahODWpSi9rUoS71qE8DGtKIxjShKc1oTgta0orWtKEt7WhPBzrSic50oSvd6E4PetKL3vShL/3ozwAGMojBDGEowxjOCEYyitGMYSzjGM8EJjKJyUxhKtOYzgxmMovZzGEu85jPAhayiMUsYSnLWM4KVrKK1axhLetYzwY2sonNbGEr29jODnayi93sYS/72M8BDnKIwxzhKMc4zglOcorTnOEs5zjPBS5yictc4SrXuM4NbnKL29zhLve4zwMe8ojHPOEpz3jOC17yite84S3veM8HPvKJz3zhK9/4zg9+8ovf+J0/+JO/+Jt/+Dfwf/4gBCUYwQlBSEIRmjCEJRzhiUBEIhGZKEQlGtGJQUxiEZs4xCUe8UlAQhKRmCQkJRnJSUFKUpGaNKQlHenJQEYykZksZCUb2clBTnKRmzzkJR/5KUBBClGYIhSlGMUpQUlKUZoylKUc5alARSpRmSpUpRrVqUFNalGbOtSlHvVpQEMa0ZgmNKUZzWlBS1rRmja0pR3t6UBHOtGZLnSlG93pQU960Zs+9KUf/RnAQAYxmCEMZRjDGcFIRjGaMYxlHOOZwEQmMZkpTGUa05nBTGYxmznMZR7zWcBCFrGYJSxlGctZwUpWsZo1rGUd69nARjaxmS1sZRvb2cFOdrGbPexlH/s5wEEOcZgjHOUYxznBSU5xmjOc5RznucBFLnGZK1zlGte5wU1ucZs73OUe93nAQx7xmCc85RnPecFLXvGaN7zlHe/5wEc+8ZkvfOUb3/nBT37xH/wj+B0=
+    </DataArray>
+    <DataArray type="Int32" Name="offsets" format="binary">
+AQAAAKACAACgAgAAMwEAAA==eNoNwwFoCAEAAMCfRUTWRERkTWRZW5a1RUS0ZdE0TVuTNW1NW1tbW1tbExGRRWSRtUWTtbW1RbRlbdFEWxbR1rRlbdFE1rQ1teKuLjQIgmWucJVhrnGdG9zkFiPc5g6jjDbWOONNdJ8HPOQRk03xuCc86SkzPW22Z83znIUWW2q5lVZ73ote9qrXrfWWd6zzvvU2+sjHNttqu50+84Xd9tjna9/4zkGH/OhnR/ziuBNO+d0f/nLGP87710X/uSQkCJa63JWuNty1rnejm91qpNvd6S5j3O0eE9zrfg962CSPesxU00w3wyzPmGOu+RZYZIllVlhljRe85BWvecOb3vau93xggw9t8oktttnhU5/b5Ut7fWW/bx3wvR/85LCjjvnVSb857U9/O+ucC/4HElhTsA==
+    </DataArray>
+    <DataArray type="UInt8" Name="types" format="binary">
+AQAAAKgAAACoAAAADAAAAA==eNpjZR0aAAAV+wNJ
+    </DataArray>
+  </Cells>
+  <PointData Scalars="scalars">
+    <DataArray type="Float32" Name="level" format="binary">
+AQAAAOAHAADgBwAAHgAAAA==eNpjYKA1aLAfxQOJGRxG8SgexaN4FI88DAA1baeh
+    </DataArray>
+    <DataArray type="Float32" Name="subdomain" format="binary">
+AQAAAOAHAADgBwAARwAAAA==eNpjYGjYzzCKhzFmODBAGBlQyxxizCRGPbXcRoyZxIhT4h4KzG+wR2BapAFam09rjOx+XJhU9aSGCclmOoziUQzDAMaKVjE=
+    </DataArray>
+    <DataArray type="Float32" Name="level_subdomain" format="binary">
+AQAAAOAHAADgBwAAFwAAAA==eNpjYBgFo2AUjIJRMApGwXADAAfgAAE=
+    </DataArray>
+    <DataArray type="Float32" Name="proc_writing" format="binary">
+AQAAAOAHAADgBwAAGgAAAA==eNpjYGBwYBjFo3gUj+JRPIpH8bDCAMbhfgE=
+    </DataArray>
+  </PointData>
+ </Piece>
+ </UnstructuredGrid>
+</VTKFile>
+
+

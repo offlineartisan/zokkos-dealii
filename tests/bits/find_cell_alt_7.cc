@@ -1,0 +1,75 @@
+// -----------------------------------------------------------------------------
+//
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+// Copyright (C) 2006 - 2026 by the deal.II authors
+//
+// This file is part of the deal.II library.
+//
+// Detailed license information governing the source code and contributions
+// can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+//
+// -----------------------------------------------------------------------------
+
+
+
+// Use a circular domain with boundary mappings, and determine cell for points
+// close to the boundary
+
+#include <deal.II/base/numbers.h>
+
+#include <deal.II/fe/mapping_q.h>
+
+#include <deal.II/grid/grid_generator.h>
+#include <deal.II/grid/grid_tools.h>
+#include <deal.II/grid/manifold_lib.h>
+#include <deal.II/grid/tria.h>
+#include <deal.II/grid/tria_accessor.h>
+#include <deal.II/grid/tria_iterator.h>
+
+#include "../tests.h"
+
+
+
+void
+check(Triangulation<2> &tria)
+{
+  MappingQ<2> map(7);
+
+  // Test for a number of points, every ten degrees
+  for (unsigned int i = 0; i < 200; ++i)
+    {
+      Point<2> p(std::sin((double)i / 100. * numbers::PI + 1e-8),
+                 std::cos((double)i / 100. * numbers::PI + 1e-8));
+      p *= 1. - 1e-8;
+
+      std::pair<Triangulation<2>::active_cell_iterator, Point<2>> cell =
+        GridTools::find_active_cell_around_point(map, tria, p);
+
+      deallog << cell.first << std::endl;
+      for (const unsigned int v : cell.first->vertex_indices())
+        deallog << "< " << cell.first->vertex(v) << " > ";
+      deallog << "[ " << cell.second << " ] ";
+
+      // Now transform back and check distance
+      Point<2> pp = map.transform_unit_to_real_cell(
+        cell.first, GeometryInfo<2>::project_to_unit_cell(cell.second));
+      deallog << pp.distance(p) << std::endl;
+      Assert(pp.distance(p) < 5.e-12, ExcInternalError());
+    }
+}
+
+
+int
+main()
+{
+  initlog();
+  deallog << std::scientific;
+  deallog.precision(8);
+
+  {
+    Triangulation<2> coarse_grid;
+    GridGenerator::hyper_ball(coarse_grid);
+    coarse_grid.refine_global(2);
+    check(coarse_grid);
+  }
+}

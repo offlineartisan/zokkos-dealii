@@ -1,0 +1,25 @@
+Cycle 0:
+   Number of active cells      : 700
+   Number of degrees of freedom: 3200
+   Number of constraints       : 300
+   Solved in 10 iterations.
+Cycle 1:
+   Number of active cells      : 800
+   Number of degrees of freedom: 4300
+   Number of constraints       : 700
+   Solved in 10 iterations.
+Cycle 2:
+   Number of active cells      : 800
+   Number of degrees of freedom: 6300
+   Number of constraints       : 1300
+   Solved in 10 iterations.
+Cycle 3:
+   Number of active cells      : 900
+   Number of degrees of freedom: 8600
+   Number of constraints       : 2000
+   Solved in 10 iterations.
+Cycle 4:
+   Number of active cells      : 1000
+   Number of degrees of freedom: 11900
+   Number of constraints       : 2800
+   Solved in 10 iterations.

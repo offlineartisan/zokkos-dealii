@@ -1,0 +1,25 @@
+
+DEAL::Sub-test 1: no artificial recoverable errors
+DEAL::0.00000 1.00000 0.00000
+DEAL::0.500000 1.75000 0.750000
+DEAL::1.00000 2.50000 1.50000
+DEAL::mass_preconditioner_setup_called: true
+DEAL::mass_preconditioner_solve_called: true
+DEAL::Sub-test 2: recoverable errors from solve_linearized_system
+DEAL::0.00000 1.00000 0.00000
+DEAL::Reporting recoverable failure from solve_linearized_system.
+DEAL::Reporting recoverable failure from solve_linearized_system.
+DEAL::0.500000 1.75000 0.750000
+DEAL::1.00000 2.50000 1.50000
+DEAL::mass_preconditioner_setup_called: true
+DEAL::mass_preconditioner_solve_called: true
+DEAL::Sub-test 3: recoverable errors from jacobian_times_vector
+DEAL::0.00000 1.00000 0.00000
+DEAL:cg::Reporting recoverable failure from jacobian_times_vector.
+DEAL:cg::Reporting recoverable failure from jacobian_times_vector.
+DEAL::0.500000 1.75000 0.750000
+DEAL::1.00000 2.50000 1.50000
+DEAL::mass_preconditioner_setup_called: true
+DEAL::mass_preconditioner_solve_called: true
+DEAL::Sub-test 2 required more timesteps: true
+DEAL::Sub-test 3 required more timesteps: true

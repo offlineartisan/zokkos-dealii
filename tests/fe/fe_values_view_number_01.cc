@@ -1,0 +1,43 @@
+// -----------------------------------------------------------------------------
+//
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+// Copyright (C) 2008 - 2026 by the deal.II authors
+//
+// This file is part of the deal.II library.
+//
+// Detailed license information governing the source code and contributions
+// can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+//
+// -----------------------------------------------------------------------------
+
+// Check that we get the right type of CurlType with Custom number type.
+
+#include <deal.II/fe/fe_values.h>
+
+#include <fstream>
+
+#include "../tests.h"
+
+
+
+template <typename Number>
+void
+test()
+{
+  if (typeid(internal::CurlType<1, Number>) != typeid(std::monostate))
+    deallog << "NOT OK!" << std::endl;
+  if (typeid(internal::CurlType<2, Number>) != typeid(Number))
+    deallog << "NOT OK!" << std::endl;
+  if (typeid(internal::CurlType<3, Number>) != typeid(Tensor<1, 3, Number>))
+    deallog << "NOT OK!" << std::endl;
+  deallog << "OK" << std::endl;
+}
+
+
+int
+main()
+{
+  initlog();
+  test<double>();
+  test<float>();
+}

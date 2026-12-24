@@ -1,0 +1,180 @@
+// -----------------------------------------------------------------------------
+//
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+// Copyright (C) 2016 - 2026 by the deal.II authors
+//
+// This file is part of the deal.II library.
+//
+// Detailed license information governing the source code and contributions
+// can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+//
+// -----------------------------------------------------------------------------
+
+
+
+for (V1 : VECTORS_WITHOUT_LAVEC)
+  {
+    template class MGLevelGlobalTransfer<V1>;
+  }
+
+for (S1 : REAL_SCALARS; MEMORY_SPACE : MEMORY_SPACES)
+  {
+    template class MGLevelGlobalTransfer<
+      LinearAlgebra::distributed::Vector<S1, MEMORY_SPACE>>;
+  }
+
+for (deal_II_dimension : DIMENSIONS; V1 : VECTORS_WITHOUT_LAVEC)
+  {
+    template void MGLevelGlobalTransfer<V1>::
+      fill_and_communicate_copy_indices<deal_II_dimension, deal_II_dimension>(
+        const DoFHandler<deal_II_dimension, deal_II_dimension> &mg_dof);
+  }
+
+for (deal_II_dimension : DIMENSIONS; V1, V2 : DEAL_II_VEC_TEMPLATES;
+     S1, S2 : REAL_SCALARS)
+  {
+    template void MGLevelGlobalTransfer<V1<S1>>::copy_to_mg(
+      const DoFHandler<deal_II_dimension> &,
+      MGLevelObject<V1<S1>> &,
+      const V2<S2> &) const;
+    template void MGLevelGlobalTransfer<V1<S1>>::copy_from_mg(
+      const DoFHandler<deal_II_dimension> &,
+      V2<S2> &,
+      const MGLevelObject<V1<S1>> &) const;
+    template void MGLevelGlobalTransfer<V1<S1>>::copy_from_mg_add(
+      const DoFHandler<deal_II_dimension> &,
+      V2<S2> &,
+      const MGLevelObject<V1<S1>> &) const;
+  }
+
+for (deal_II_dimension : DIMENSIONS; S1 : REAL_SCALARS;
+     MEMORY_SPACE : MEMORY_SPACES)
+  {
+    template void MGLevelGlobalTransfer<
+      LinearAlgebra::distributed::Vector<S1, MEMORY_SPACE>>::
+      fill_and_communicate_copy_indices<deal_II_dimension, deal_II_dimension>(
+        const DoFHandler<deal_II_dimension, deal_II_dimension> &mg_dof);
+  }
+
+for (deal_II_dimension : DIMENSIONS; S1, S2 : REAL_SCALARS)
+  {
+    template void MGLevelGlobalTransfer<
+      LinearAlgebra::distributed::Vector<S1, MemorySpace::Host>>::
+      copy_to_mg(
+        const DoFHandler<deal_II_dimension> &,
+        MGLevelObject<LinearAlgebra::distributed::Vector<S1, MemorySpace::Host>>
+          &,
+        const LinearAlgebra::distributed::Vector<S2, MemorySpace::Host> &,
+        const bool) const;
+  }
+
+for (deal_II_dimension : DIMENSIONS; S1, S2 : REAL_SCALARS)
+  {
+    template void MGLevelGlobalTransfer<
+      LinearAlgebra::distributed::Vector<S1, MemorySpace::Host>>::
+      copy_to_mg(
+        const DoFHandler<deal_II_dimension> &,
+        MGLevelObject<LinearAlgebra::distributed::Vector<S1, MemorySpace::Host>>
+          &,
+        const LinearAlgebra::distributed::Vector<S2, MemorySpace::Host> &)
+        const;
+    template void MGLevelGlobalTransfer<
+      LinearAlgebra::distributed::Vector<S1, MemorySpace::Host>>::
+      copy_from_mg(
+        const DoFHandler<deal_II_dimension> &,
+        LinearAlgebra::distributed::Vector<S2, MemorySpace::Host> &,
+        const MGLevelObject<
+          LinearAlgebra::distributed::Vector<S1, MemorySpace::Host>> &) const;
+    template void MGLevelGlobalTransfer<
+      LinearAlgebra::distributed::Vector<S1, MemorySpace::Host>>::
+      copy_from_mg_add(
+        const DoFHandler<deal_II_dimension> &,
+        LinearAlgebra::distributed::Vector<S2, MemorySpace::Host> &,
+        const MGLevelObject<
+          LinearAlgebra::distributed::Vector<S1, MemorySpace::Host>> &) const;
+  }
+
+for (deal_II_dimension : DIMENSIONS)
+  {
+// TrilinosWrappers is an alias for LinearAlgebra::TpetraWrappers<double,
+// MemorySpace::Host> if Trilinos was configured with Tpetra but without Epetra.
+// Thus, it's sufficient to instantiate TrilinosWrappers when there is Epetra
+// support.
+#if defined(DEAL_II_TRILINOS_WITH_EPETRA)
+    template void
+    MGLevelGlobalTransfer<TrilinosWrappers::MPI::Vector>::copy_to_mg(
+      const DoFHandler<deal_II_dimension> &,
+      MGLevelObject<TrilinosWrappers::MPI::Vector> &,
+      const TrilinosWrappers::MPI::Vector &) const;
+    template void
+    MGLevelGlobalTransfer<TrilinosWrappers::MPI::Vector>::copy_from_mg(
+      const DoFHandler<deal_II_dimension> &,
+      TrilinosWrappers::MPI::Vector &,
+      const MGLevelObject<TrilinosWrappers::MPI::Vector> &) const;
+    template void
+    MGLevelGlobalTransfer<TrilinosWrappers::MPI::Vector>::copy_from_mg_add(
+      const DoFHandler<deal_II_dimension> &,
+      TrilinosWrappers::MPI::Vector &,
+      const MGLevelObject<TrilinosWrappers::MPI::Vector> &) const;
+#endif
+#if defined(DEAL_II_TRILINOS_WITH_TPETRA)
+    template void
+    MGLevelGlobalTransfer<LinearAlgebra::TpetraWrappers::Vector<double>>::
+      copy_to_mg(const DoFHandler<deal_II_dimension> &,
+                 MGLevelObject<LinearAlgebra::TpetraWrappers::Vector<double>> &,
+                 const LinearAlgebra::TpetraWrappers::Vector<double> &) const;
+    template void
+    MGLevelGlobalTransfer<LinearAlgebra::TpetraWrappers::Vector<double>>::
+      copy_from_mg(
+        const DoFHandler<deal_II_dimension> &,
+        LinearAlgebra::TpetraWrappers::Vector<double> &,
+        const MGLevelObject<LinearAlgebra::TpetraWrappers::Vector<double>> &)
+        const;
+    template void
+    MGLevelGlobalTransfer<LinearAlgebra::TpetraWrappers::Vector<double>>::
+      copy_from_mg_add(
+        const DoFHandler<deal_II_dimension> &,
+        LinearAlgebra::TpetraWrappers::Vector<double> &,
+        const MGLevelObject<LinearAlgebra::TpetraWrappers::Vector<double>> &)
+        const;
+
+#  ifdef DEAL_II_TRILINOS_WITH_TPETRA_INST_FLOAT
+    template void
+    MGLevelGlobalTransfer<LinearAlgebra::TpetraWrappers::Vector<float>>::
+      copy_to_mg(const DoFHandler<deal_II_dimension> &,
+                 MGLevelObject<LinearAlgebra::TpetraWrappers::Vector<float>> &,
+                 const LinearAlgebra::TpetraWrappers::Vector<float> &) const;
+    template void
+    MGLevelGlobalTransfer<LinearAlgebra::TpetraWrappers::Vector<float>>::
+      copy_from_mg(
+        const DoFHandler<deal_II_dimension> &,
+        LinearAlgebra::TpetraWrappers::Vector<float> &,
+        const MGLevelObject<LinearAlgebra::TpetraWrappers::Vector<float>> &)
+        const;
+    template void
+    MGLevelGlobalTransfer<LinearAlgebra::TpetraWrappers::Vector<float>>::
+      copy_from_mg_add(
+        const DoFHandler<deal_II_dimension> &,
+        LinearAlgebra::TpetraWrappers::Vector<float> &,
+        const MGLevelObject<LinearAlgebra::TpetraWrappers::Vector<float>> &)
+        const;
+#  endif
+#endif
+
+#ifdef DEAL_II_WITH_PETSC
+    template void MGLevelGlobalTransfer<PETScWrappers::MPI::Vector>::copy_to_mg(
+      const DoFHandler<deal_II_dimension> &,
+      MGLevelObject<PETScWrappers::MPI::Vector> &,
+      const PETScWrappers::MPI::Vector &) const;
+    template void
+    MGLevelGlobalTransfer<PETScWrappers::MPI::Vector>::copy_from_mg(
+      const DoFHandler<deal_II_dimension> &,
+      PETScWrappers::MPI::Vector &,
+      const MGLevelObject<PETScWrappers::MPI::Vector> &) const;
+    template void
+    MGLevelGlobalTransfer<PETScWrappers::MPI::Vector>::copy_from_mg_add(
+      const DoFHandler<deal_II_dimension> &,
+      PETScWrappers::MPI::Vector &,
+      const MGLevelObject<PETScWrappers::MPI::Vector> &) const;
+#endif
+  }

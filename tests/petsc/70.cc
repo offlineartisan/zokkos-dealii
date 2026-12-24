@@ -1,0 +1,33 @@
+// -----------------------------------------------------------------------------
+//
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+// Copyright (C) 2005 - 2024 by the deal.II authors
+//
+// This file is part of the deal.II library.
+//
+// Detailed license information governing the source code and contributions
+// can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+//
+// -----------------------------------------------------------------------------
+
+
+
+// check PetscScalar
+
+#include <deal.II/lac/petsc_vector.h>
+
+#include "../tests.h"
+
+
+int
+main()
+{
+  initlog();
+
+  if (typeid(PetscScalar) == typeid(double))
+    deallog << "double" << std::endl;
+  else if (typeid(PetscScalar) == typeid(float))
+    deallog << "float" << std::endl;
+  else
+    DEAL_II_NOT_IMPLEMENTED();
+}

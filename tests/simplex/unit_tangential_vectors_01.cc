@@ -1,0 +1,52 @@
+// -----------------------------------------------------------------------------
+//
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+// Copyright (C) 2020 - 2026 by the deal.II authors
+//
+// This file is part of the deal.II library.
+//
+// Detailed license information governing the source code and contributions
+// can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+//
+// -----------------------------------------------------------------------------
+
+
+// Test ReferenceCell::face_tangent_vector() and ::face_normal_vector()
+// for all reference-cell types.
+
+
+#include <deal.II/base/quadrature_lib.h>
+
+#include <deal.II/grid/reference_cell.h>
+
+#include "../tests.h"
+
+
+template <int dim>
+void
+test(const ReferenceCell<dim> &reference_cell)
+{
+  for (const auto face_no : reference_cell.face_indices())
+    {
+      deallog << reference_cell.face_normal_vector(face_no) << std::endl;
+
+      for (unsigned int i = 0; i < dim - 1; ++i)
+        deallog << reference_cell.face_tangent_vector(face_no, i) << std::endl;
+    }
+  deallog << std::endl;
+}
+
+
+
+int
+main()
+{
+  initlog();
+
+  test<2>(ReferenceCells::Triangle);
+  test<2>(ReferenceCells::Quadrilateral);
+  test<3>(ReferenceCells::Tetrahedron);
+  test<3>(ReferenceCells::Pyramid);
+  test<3>(ReferenceCells::Wedge);
+  test<3>(ReferenceCells::Hexahedron);
+}

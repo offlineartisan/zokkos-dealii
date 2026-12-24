@@ -1,0 +1,37 @@
+// -----------------------------------------------------------------------------
+//
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later
+// Copyright (C) 2010 - 2019 by the deal.II authors
+//
+// This file is part of the deal.II library.
+//
+// Detailed license information governing the source code and contributions
+// can be found in LICENSE.md and CONTRIBUTING.md at the top level directory.
+//
+// -----------------------------------------------------------------------------
+
+// Check DynamicSparsityPattern::exists() with supplied rowindex by copying
+// to a static SparsityPattern.
+
+#include <deal.II/lac/dynamic_sparsity_pattern.h>
+#include <deal.II/lac/sparsity_pattern.h>
+
+#include "../tests.h"
+
+int
+main()
+{
+  initlog();
+
+  const unsigned int n_dofs = 2;
+  IndexSet           index_set(n_dofs);
+  index_set.add_index(1);
+
+  DynamicSparsityPattern dsp(n_dofs, n_dofs, index_set);
+  SparsityPattern        sp;
+  sp.copy_from(dsp);
+
+  deallog << "OK" << std::endl;
+
+  return 0;
+}
