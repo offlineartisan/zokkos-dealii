@@ -29,6 +29,7 @@
 
 #include <cstdio>
 #include <cstring>
+#include <functional>
 
 #ifdef DEAL_II_WITH_TBB
 #  include <tbb/blocked_range.h>
@@ -950,6 +951,136 @@ namespace internal
       const Number        a;
     };
 
+    // Alias-specialized AddAndDot for X == W (including X == V == W):
+    // avoids reloading W after storing X, eliminating the store-to-load
+    // forwarding stall and one-third of vector memory loads in Krylov solvers.
+    template <typename Number>
+    struct AddAndDotSelf
+    {
+      static const bool vectorizes = VectorizedArray<Number>::size() > 1;
+
+      AddAndDotSelf(Number *const X, const Number *const V, const Number a)
+        : X(X)
+        , V(V)
+        , a(a)
+      {}
+
+      Number
+      operator()(const size_type i) const
+      {
+        const Number xi = (X[i] += a * V[i]);
+        return xi * Number(numbers::NumberTraits<Number>::conjugate(xi));
+      }
+
+      VectorizedArray<Number>
+      do_vectorized(const size_type i) const
+      {
+        VectorizedArray<Number> x, v;
+        x.load(X + i);
+        v.load(V + i);
+        x += a * v;
+        x.store(X + i);
+
+        static_assert(numbers::NumberTraits<Number>::is_complex == false,
+                      "This operation is not correctly implemented for "
+                      "complex-valued objects.");
+        return x * x;
+      }
+
+      Number *const       X;
+      const Number *const V;
+      const Number        a;
+    };
+
+    // Alias-specialized AddAndDot for V == W and non-overlapping X, W:
+    // reuses the already-loaded V vector for the dot product without a
+    // redundant load from W or a false dependency on the store to X.
+    template <typename Number>
+    struct AddAndDotV
+    {
+      static const bool vectorizes = VectorizedArray<Number>::size() > 1;
+
+      AddAndDotV(Number *const X, const Number *const V, const Number a)
+        : X(X)
+        , V(V)
+        , a(a)
+      {}
+
+      Number
+      operator()(const size_type i) const
+      {
+        const Number vi = V[i];
+        const Number xi = (X[i] += a * vi);
+        return xi * Number(numbers::NumberTraits<Number>::conjugate(vi));
+      }
+
+      VectorizedArray<Number>
+      do_vectorized(const size_type i) const
+      {
+        VectorizedArray<Number> x, v;
+        x.load(X + i);
+        v.load(V + i);
+        x += a * v;
+        x.store(X + i);
+
+        static_assert(numbers::NumberTraits<Number>::is_complex == false,
+                      "This operation is not correctly implemented for "
+                      "complex-valued objects.");
+        return x * v;
+      }
+
+      Number *const       X;
+      const Number *const V;
+      const Number        a;
+    };
+
+    // Specialization for non-overlapping X and W (V != W; X == V still safe):
+    // loads W before storing X so the store does not block W's load.
+    template <typename Number>
+    struct AddAndDotNoAliasW
+    {
+      static const bool vectorizes = VectorizedArray<Number>::size() > 1;
+
+      AddAndDotNoAliasW(Number *const       X,
+                        const Number *const V,
+                        const Number *const W,
+                        const Number        a)
+        : X(X)
+        , V(V)
+        , W(W)
+        , a(a)
+      {}
+
+      Number
+      operator()(const size_type i) const
+      {
+        const Number wi = W[i];
+        const Number xi = (X[i] += a * V[i]);
+        return xi * Number(numbers::NumberTraits<Number>::conjugate(wi));
+      }
+
+      VectorizedArray<Number>
+      do_vectorized(const size_type i) const
+      {
+        VectorizedArray<Number> x, v, w;
+        x.load(X + i);
+        v.load(V + i);
+        w.load(W + i);
+        x += a * v;
+        x.store(X + i);
+
+        static_assert(numbers::NumberTraits<Number>::is_complex == false,
+                      "This operation is not correctly implemented for "
+                      "complex-valued objects.");
+        return x * w;
+      }
+
+      Number *const       X;
+      const Number *const V;
+      const Number *const W;
+      const Number        a;
+    };
+
 
 
     // this is the main working loop for all vector sums using the templated
@@ -1457,6 +1588,45 @@ namespace internal
       accumulate_recursive(op, start, end, result);
       (void)partitioner;
 #endif
+    }
+
+
+    template <typename Number>
+    inline void
+    dispatch_add_and_dot(
+      Number *const       X,
+      const Number *const V,
+      const Number *const W,
+      const Number        a,
+      const size_type     size,
+      Number             &sum,
+      const std::shared_ptr<::dealii::parallel::internal::TBBPartitioner>
+        &thread_loop_partitioner)
+    {
+      const std::less_equal<const Number *> ptr_le{};
+      if (X == W)
+        {
+          AddAndDotSelf<Number> adder(X, V, a);
+          parallel_reduce(adder, 0, size, sum, thread_loop_partitioner);
+        }
+      else if (ptr_le(W + size, X) || ptr_le(X + size, W))
+        {
+          if (V == W)
+            {
+              AddAndDotV<Number> adder(X, V, a);
+              parallel_reduce(adder, 0, size, sum, thread_loop_partitioner);
+            }
+          else
+            {
+              AddAndDotNoAliasW<Number> adder(X, V, W, a);
+              parallel_reduce(adder, 0, size, sum, thread_loop_partitioner);
+            }
+        }
+      else
+        {
+          AddAndDot<Number> adder(X, V, W, a);
+          parallel_reduce(adder, 0, size, sum, thread_loop_partitioner);
+        }
     }
 
 
@@ -2063,12 +2233,14 @@ namespace internal
                                                ::dealii::MemorySpace::Host>
           &data)
       {
-        Number            sum;
-        AddAndDot<Number> adder(data.values.data(),
-                                v_data.values.data(),
-                                w_data.values.data(),
-                                a);
-        parallel_reduce(adder, 0, size, sum, thread_loop_partitioner);
+        Number sum;
+        dispatch_add_and_dot(data.values.data(),
+                             v_data.values.data(),
+                             w_data.values.data(),
+                             a,
+                             size,
+                             sum,
+                             thread_loop_partitioner);
 
         return sum;
       }

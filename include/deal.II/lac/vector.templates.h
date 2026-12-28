@@ -588,13 +588,14 @@ Vector<Number>::add_and_dot(const Number          a,
   AssertDimension(size(), V.size());
   AssertDimension(size(), W.size());
 
-  Number                                        sum;
-  internal::VectorOperations::AddAndDot<Number> adder(values.begin(),
-                                                      V.values.begin(),
-                                                      W.values.begin(),
-                                                      a);
-  internal::VectorOperations::parallel_reduce(
-    adder, 0, size(), sum, thread_loop_partitioner);
+  Number sum;
+  internal::VectorOperations::dispatch_add_and_dot(values.begin(),
+                                                   V.values.begin(),
+                                                   W.values.begin(),
+                                                   a,
+                                                   size(),
+                                                   sum,
+                                                   thread_loop_partitioner);
   AssertIsFinite(sum);
 
   return sum;
