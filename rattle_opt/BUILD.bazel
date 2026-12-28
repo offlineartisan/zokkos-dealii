@@ -5,8 +5,8 @@ load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
 rattle_library(
     name = "dealii_bridge",
     deps = [
-        "//dealii_kernels:dealii_kernels",
         "@rattle//library/std",
+        "@rattle_dsp_proofs//linalg_hpc/dealii:dealii_kernels",
     ],
 )
 

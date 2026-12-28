@@ -21,11 +21,11 @@ if [ -f "$ROOT/oracle/gen_oracle.cpp" ] && [ -f "$ROOT/oracle/SHA256SUMS.txt" ];
     (cd "$ROOT/oracle" && "$ROOT/build/gen_oracle")
   fi
 fi
-bazel test --jobs=4 --override_module=rattle="$RATTLE_DSP/rattle" --override_module=rattle_dsp_proofs="$RATTLE_DSP/proofs" --disk_cache="$CACHE" --nocache_test_results @rattle_dsp_proofs//dsp_core:dsp_core_test //dealii_kernels:all
+bazel test --jobs=4 --override_module=rattle="$RATTLE_DSP/rattle" --override_module=rattle_dsp_proofs="$RATTLE_DSP/proofs" --disk_cache="$CACHE" --nocache_test_results @rattle_dsp_proofs//dsp_core:dsp_core_test @rattle_dsp_proofs//linalg_hpc/dealii:all
 bazel build --jobs=4 --override_module=rattle="$RATTLE_DSP/rattle" --override_module=rattle_dsp_proofs="$RATTLE_DSP/proofs" --disk_cache="$CACHE" //:dealii_bridge //:libdealii_rattle.so
 cp -f bazel-bin/libdealii_rattle.so build/libdealii_rattle.so
-if rg -n '^\s*axiom\b|\bunproved\b|proved\s*=\s*False' dealii_kernels src proofs BUILD.bazel "$RATTLE_DSP/proofs/dsp_core"; then exit 1; fi
-if rg -n '\bunsafe\s*\{' dealii_kernels/src; then exit 1; fi
+if rg -n '^\s*axiom\b|\bunproved\b|proved\s*=\s*False' src proofs BUILD.bazel "$RATTLE_DSP/proofs/dsp_core" "$RATTLE_DSP/proofs/linalg_hpc/dealii"; then exit 1; fi
+if rg -n '\bunsafe\s*\{' src "$RATTLE_DSP/proofs/linalg_hpc/dealii/src"; then exit 1; fi
 if python3 "$RATTLE_DSP/docs/dsp/tools/dup_scan.py" --min 2 --extra "$ROOT" | grep -q "DUPLICATE"; then exit 1; fi
 
 # Exported symbol + ud2 == 0 + <= 1 KB static stack audit across all 8 C ABI symbols and all dealii_kernels/dealii_bridge bodies.
