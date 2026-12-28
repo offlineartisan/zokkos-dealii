@@ -21,13 +21,14 @@ if [ -f "$ROOT/oracle/gen_oracle.cpp" ] && [ -f "$ROOT/oracle/SHA256SUMS.txt" ];
     (cd "$ROOT/oracle" && "$ROOT/build/gen_oracle")
   fi
 fi
-bazel test --override_module=rattle="$RATTLE_DSP/rattle" --override_module=rattle_dsp_proofs="$RATTLE_DSP/proofs" --disk_cache="$CACHE" --nocache_test_results //dealii_kernels:all
-bazel build --override_module=rattle="$RATTLE_DSP/rattle" --override_module=rattle_dsp_proofs="$RATTLE_DSP/proofs" --disk_cache="$CACHE" //:dealii_bridge //:libdealii_rattle.so
+bazel test --jobs=4 --override_module=rattle="$RATTLE_DSP/rattle" --override_module=rattle_dsp_proofs="$RATTLE_DSP/proofs" --disk_cache="$CACHE" --nocache_test_results @rattle_dsp_proofs//dsp_core:dsp_core_test //dealii_kernels:all
+bazel build --jobs=4 --override_module=rattle="$RATTLE_DSP/rattle" --override_module=rattle_dsp_proofs="$RATTLE_DSP/proofs" --disk_cache="$CACHE" //:dealii_bridge //:libdealii_rattle.so
 cp -f bazel-bin/libdealii_rattle.so build/libdealii_rattle.so
-if rg -n '^\s*axiom\b|\bunproved\b|proved\s*=\s*False' dealii_kernels src proofs BUILD.bazel; then exit 1; fi
+if rg -n '^\s*axiom\b|\bunproved\b|proved\s*=\s*False' dealii_kernels src proofs BUILD.bazel "$RATTLE_DSP/proofs/dsp_core"; then exit 1; fi
+if rg -n '\bunsafe\s*\{' dealii_kernels/src; then exit 1; fi
 if python3 "$RATTLE_DSP/docs/dsp/tools/dup_scan.py" --min 2 --extra "$ROOT" | grep -q "DUPLICATE"; then exit 1; fi
 
-# Exported symbol + ud2 == 0 audit across all 8 C ABI symbols and all dealii_kernels/dealii_bridge bodies.
+# Exported symbol + ud2 == 0 + <= 1 KB static stack audit across all 8 C ABI symbols and all dealii_kernels/dealii_bridge bodies.
 EXPECTED_SYMS=(
     dealii_rattle_tp_1d_q4_base
     dealii_rattle_tp_1d_q4_opt
@@ -53,28 +54,48 @@ out = subprocess.check_output(
 )
 cur = None
 ud2 = {}
+stack = {}
 for line in out.splitlines():
     m = re.match(r"^[0-9a-f]+ <(.+)>:$", line)
     if m:
         cur = m.group(1)
         ud2.setdefault(cur, 0)
-    elif cur and re.search(r"\bud2\b", line):
-        ud2[cur] += 1
+        stack.setdefault(cur, 0)
+    elif cur:
+        if re.search(r"\bud2\b", line):
+            ud2[cur] += 1
+        ms = re.search(r"sub\s+\$0x([0-9a-f]+),%rsp", line)
+        if ms:
+            stack[cur] = max(stack[cur], int(ms.group(1), 16))
+        ml = re.search(r"lea\s+-0x([0-9a-f]+)\(%rsp\),%rsp", line)
+        if ml:
+            stack[cur] = max(stack[cur], int(ml.group(1), 16))
 checked = 0
-bad = []
+bad_ud2 = []
+bad_stack = []
+max_stack = 0
 for sym, count in sorted(ud2.items()):
     if any(p in sym for p in ("dealii_rattle_", "dealii_kernels::", "dealii_bridge::")):
         checked += 1
         if count != 0:
-            bad.append((sym, count))
+            bad_ud2.append((sym, count))
+        if "dealii_kernels::" in sym:
+            st = stack[sym]
+            max_stack = max(max_stack, st)
+            if st > 1024:
+                bad_stack.append((sym, st))
 if checked == 0:
     print("ERROR: no dealii symbols found in disassembly", file=sys.stderr)
     sys.exit(1)
-if bad:
-    for sym, count in bad:
+if bad_ud2:
+    for sym, count in bad_ud2:
         print(f"ERROR: {sym} has ud2={count}", file=sys.stderr)
     sys.exit(1)
-print(f"AUDIT OK: 8 exported C ABI symbols, ud2 == 0 across {checked} disassembled dealii symbols")
+if bad_stack:
+    for sym, st in bad_stack:
+        print(f"ERROR: {sym} stack={st} B > 1024 B budget", file=sys.stderr)
+    sys.exit(1)
+print(f"AUDIT OK: 8 exported C ABI symbols, ud2 == 0 across {checked} disassembled dealii symbols, max kernel frame={max_stack} B <= 1024 B")
 PY
 
 g++ -O3 -std=c++20 -march=znver4 -fno-fast-math -ffp-contract=off -Wall -Wextra -Werror \

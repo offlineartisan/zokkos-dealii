@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 -- Specifications for `dealii_kernels` (Q3 1D contraction, 3D sum-factorized mass operator, fused sadd+dot).
 
-from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌
-pub from Rattle.dsp_core.specs.Dot use dot4_fma64
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌
+pub from Rattle.dsp_core.specs.Dot use dot16_q, dot4_fma64, dot_seq_q, fir_mac_fma64, hsum4_f64
 pub from Rattle.dsp_core.specs.Lanes use clane_f64, lane_f64, zero64
 from Rattle.dsp_core.specs.R2cFft use q_half
 from RattleIeee.Arithmetic use add, mul, mul_add, sub
@@ -11,21 +11,6 @@ pub from RattleIeee.Float use Float, binary64, canonicalize
 from reals.Rational.Rat use ℚ, 𝟘, ◌*◌ as ◌*ℚ◌, ◌+◌ as ◌+ℚ◌, ◌-◌ as ◌-ℚ◌
 from std.List use List
 from std.Path use ◌≡◌
-
-abbrev pub half64 : Float
-half64 = of_bits binary64 0x3fe0000000000000
-
-abbrev pub add64_spec : Float → Float → Float
-add64_spec a b = add binary64 a b
-
-abbrev pub sub64_spec : Float → Float → Float
-sub64_spec a b = sub binary64 a b
-
-abbrev pub mul64_spec : Float → Float → Float
-mul64_spec a b = mul binary64 a b
-
-abbrev pub fma64_spec : Float → Float → Float → Float
-fma64_spec a b c = mul_add binary64 a b c
 
 abbrev pub s_entry : List Float → ℕ → ℕ → Float
 s_entry s q i = lane_f64 s (q * 4 + i)
@@ -77,48 +62,75 @@ m3d_s6 s jxw inp base k j i =
         (m3d_s5 s jxw inp base k j 0) (m3d_s5 s jxw inp base k j 1)
         (m3d_s5 s jxw inp base k j 2) (m3d_s5 s jxw inp base k j 3)
 
+-- ============================================================================
+-- Fused sadd + dot specifications (scalar base + 4-accumulator 16-wide opt)
+-- ============================================================================
+
 abbrev pub sadd_elem_spec : Float → Float → Float → Float → Float
 sadd_elem_spec d a b s = add binary64 (mul binary64 a d) (mul binary64 b s)
+
+abbrev pub sadd_elem_q : (ℕ → ℚ) → ℚ → ℚ → (ℕ → ℚ) → ℕ → ℚ
+sadd_elem_q dst a b src k = a *ℚ dst k +ℚ b *ℚ src k
 
 unfoldable pub sadd_dot_scalar_acc : List Float → Float → Float → List Float → ℕ → Float
 sadd_dot_scalar_acc _ _ _ _ zero = canonicalize zero64
 sadd_dot_scalar_acc dst a b src (suc k) =
-    mul_add binary64
+    fir_mac_fma64
+        (sadd_dot_scalar_acc dst a b src k)
         (sadd_elem_spec (lane_f64 dst k) a b (lane_f64 src k))
         (lane_f64 src k)
-        (sadd_dot_scalar_acc dst a b src k)
 
-unfoldable pub sadd_dot_lane_acc : List Float → Float → Float → List Float → ℕ → ℕ → ℕ → Float
-sadd_dot_lane_acc _ _ _ _ _ _ zero = canonicalize zero64
-sadd_dot_lane_acc dst a b src off l (suc blk) =
-    let idx = blk * 8 + off + l in
-    mul_add binary64
+unfoldable pub sadd_dot16_lane_acc : List Float → Float → Float → List Float → ℕ → ℕ → ℕ → Float
+sadd_dot16_lane_acc _ _ _ _ _ _ zero = canonicalize zero64
+sadd_dot16_lane_acc dst a b src g l (suc blk) =
+    let idx = blk * 16 + g * 4 + l in
+    fir_mac_fma64
+        (sadd_dot16_lane_acc dst a b src g l blk)
         (sadd_elem_spec (lane_f64 dst idx) a b (lane_f64 src idx))
         (lane_f64 src idx)
-        (sadd_dot_lane_acc dst a b src off l blk)
+
+abbrev pub sadd_dot16_merged_lane : List Float → Float → Float → List Float → ℕ → ℕ → Float
+sadd_dot16_merged_lane dst a b src blocks l =
+    add binary64
+        (add binary64
+            (sadd_dot16_lane_acc dst a b src 0 l blocks)
+            (sadd_dot16_lane_acc dst a b src 1 l blocks))
+        (add binary64
+            (sadd_dot16_lane_acc dst a b src 2 l blocks)
+            (sadd_dot16_lane_acc dst a b src 3 l blocks))
+
+unfoldable pub sadd_dot4_rem_lane : List Float → Float → Float → List Float → ℕ → ℕ → ℕ → Float
+sadd_dot4_rem_lane dst a b src blocks l zero = sadd_dot16_merged_lane dst a b src blocks l
+sadd_dot4_rem_lane dst a b src blocks l (suc r) =
+    let idx = blocks * 16 + r * 4 + l in
+    fir_mac_fma64
+        (sadd_dot4_rem_lane dst a b src blocks l r)
+        (sadd_elem_spec (lane_f64 dst idx) a b (lane_f64 src idx))
+        (lane_f64 src idx)
+
+abbrev pub sadd_dot_vec_sum : List Float → Float → Float → List Float → ℕ → ℕ → Float
+sadd_dot_vec_sum dst a b src blocks rem4 =
+    hsum4_f64
+        (sadd_dot4_rem_lane dst a b src blocks 0 rem4)
+        (sadd_dot4_rem_lane dst a b src blocks 1 rem4)
+        (sadd_dot4_rem_lane dst a b src blocks 2 rem4)
+        (sadd_dot4_rem_lane dst a b src blocks 3 rem4)
 
 unfoldable pub sadd_dot_tail_acc : List Float → Float → Float → List Float → Float → ℕ → ℕ → Float
 sadd_dot_tail_acc _ _ _ _ init _ zero = init
 sadd_dot_tail_acc dst a b src init base (suc r) =
     let k = base + r in
-    mul_add binary64
+    fir_mac_fma64
+        (sadd_dot_tail_acc dst a b src init base r)
         (sadd_elem_spec (lane_f64 dst k) a b (lane_f64 src k))
         (lane_f64 src k)
-        (sadd_dot_tail_acc dst a b src init base r)
-
-abbrev pub sadd_dot_vec_sum : List Float → Float → Float → List Float → ℕ → Float
-sadd_dot_vec_sum dst a b src blocks =
-    let l0 = add binary64 (sadd_dot_lane_acc dst a b src 0 0 blocks) (sadd_dot_lane_acc dst a b src 4 0 blocks) in
-    let l1 = add binary64 (sadd_dot_lane_acc dst a b src 0 1 blocks) (sadd_dot_lane_acc dst a b src 4 1 blocks) in
-    let l2 = add binary64 (sadd_dot_lane_acc dst a b src 0 2 blocks) (sadd_dot_lane_acc dst a b src 4 2 blocks) in
-    let l3 = add binary64 (sadd_dot_lane_acc dst a b src 0 3 blocks) (sadd_dot_lane_acc dst a b src 4 3 blocks) in
-    add binary64 (add binary64 l0 l1) (add binary64 l2 l3)
 
 abbrev pub sadd_dot_opt_acc : List Float → Float → Float → List Float → ℕ → Float
 sadd_dot_opt_acc dst a b src n =
-    let blocks = n / 8 in
-    let base = blocks * 8 in
-    sadd_dot_tail_acc dst a b src (sadd_dot_vec_sum dst a b src blocks) base (n - base)
+    let blocks = n / 16 in
+    let rem4 = (n % 16) / 4 in
+    let base = blocks * 16 + rem4 * 4 in
+    sadd_dot_tail_acc dst a b src (sadd_dot_vec_sum dst a b src blocks rem4) base (n - base)
 
 -- ============================================================================
 -- Exact ℚ centrosymmetric 4x4 even-odd factorization specification
@@ -157,47 +169,59 @@ tp1d_evenodd_q _ _ _ = 𝟘
 -- Exact IEEE-754 binary64 even-odd 1D & 3D mass specifications (8 muls/line)
 -- ============================================================================
 
+abbrev pub eo_half_sum64_spec : Float → Float → Float
+eo_half_sum64_spec a b = mul binary64 (of_bits binary64 0x3fe0000000000000) (add binary64 a b)
+
+abbrev pub eo_half_diff64_spec : Float → Float → Float
+eo_half_diff64_spec a b = mul binary64 (of_bits binary64 0x3fe0000000000000) (sub binary64 a b)
+
 abbrev pub eo_se_fwd : List Float → ℕ → ℕ → Float
-eo_se_fwd s r c = mul binary64 half64 (add binary64 (s_entry s r c) (s_entry s r (3 - c)))
+eo_se_fwd s r c = eo_half_sum64_spec (s_entry s r c) (s_entry s r (3 - c))
 
 abbrev pub eo_so_fwd : List Float → ℕ → ℕ → Float
-eo_so_fwd s r c = mul binary64 half64 (sub binary64 (s_entry s r c) (s_entry s r (3 - c)))
+eo_so_fwd s r c = eo_half_diff64_spec (s_entry s r c) (s_entry s r (3 - c))
 
 abbrev pub eo_se_tr : List Float → ℕ → ℕ → Float
-eo_se_tr s r c = mul binary64 half64 (add binary64 (s_entry s c r) (s_entry s (3 - c) r))
+eo_se_tr s r c = eo_half_sum64_spec (s_entry s c r) (s_entry s (3 - c) r)
 
 abbrev pub eo_so_tr : List Float → ℕ → ℕ → Float
-eo_so_tr s r c = mul binary64 half64 (sub binary64 (s_entry s c r) (s_entry s (3 - c) r))
+eo_so_tr s r c = eo_half_diff64_spec (s_entry s c r) (s_entry s (3 - c) r)
 
-abbrev pub EoFwdVecs :
+-- Compact 128-byte combined forward + transpose scalar table for 3D mass (keeps stack <= 1 KB).
+abbrev pub EoTable : List Float → List Float → Type 0
+EoTable s eot =
+    (clane_f64 eot 0 ≡ eo_se_fwd s 0 0)
+    × (clane_f64 eot 1 ≡ eo_se_fwd s 0 1)
+    × (clane_f64 eot 2 ≡ eo_se_fwd s 1 0)
+    × (clane_f64 eot 3 ≡ eo_se_fwd s 1 1)
+    × (clane_f64 eot 4 ≡ eo_so_fwd s 0 0)
+    × (clane_f64 eot 5 ≡ eo_so_fwd s 0 1)
+    × (clane_f64 eot 6 ≡ eo_so_fwd s 1 0)
+    × (clane_f64 eot 7 ≡ eo_so_fwd s 1 1)
+    × (clane_f64 eot 8 ≡ eo_se_tr s 0 0)
+    × (clane_f64 eot 9 ≡ eo_se_tr s 0 1)
+    × (clane_f64 eot 10 ≡ eo_se_tr s 1 0)
+    × (clane_f64 eot 11 ≡ eo_se_tr s 1 1)
+    × (clane_f64 eot 12 ≡ eo_so_tr s 0 0)
+    × (clane_f64 eot 13 ≡ eo_so_tr s 0 1)
+    × (clane_f64 eot 14 ≡ eo_so_tr s 1 0)
+    × (clane_f64 eot 15 ≡ eo_so_tr s 1 1)
+
+abbrev pub EoFwdVecs2 :
     List Float →
     List Float → List Float → List Float → List Float →
     List Float → List Float → List Float → List Float → Type 0
-EoFwdVecs s se00 se01 se10 se11 so00 so01 so10 so11 =
-    ((l : ℕ) → l < 4 → clane_f64 se00 l ≡ eo_se_fwd s 0 0)
-    × ((l : ℕ) → l < 4 → clane_f64 se01 l ≡ eo_se_fwd s 0 1)
-    × ((l : ℕ) → l < 4 → clane_f64 se10 l ≡ eo_se_fwd s 1 0)
-    × ((l : ℕ) → l < 4 → clane_f64 se11 l ≡ eo_se_fwd s 1 1)
-    × ((l : ℕ) → l < 4 → clane_f64 so00 l ≡ eo_so_fwd s 0 0)
-    × ((l : ℕ) → l < 4 → clane_f64 so01 l ≡ eo_so_fwd s 0 1)
-    × ((l : ℕ) → l < 4 → clane_f64 so10 l ≡ eo_so_fwd s 1 0)
-    × ((l : ℕ) → l < 4 → clane_f64 so11 l ≡ eo_so_fwd s 1 1)
+EoFwdVecs2 s se00 se01 se10 se11 so00 so01 so10 so11 =
+    ((l : ℕ) → l < 2 → clane_f64 se00 l ≡ eo_se_fwd s 0 0)
+    × ((l : ℕ) → l < 2 → clane_f64 se01 l ≡ eo_se_fwd s 0 1)
+    × ((l : ℕ) → l < 2 → clane_f64 se10 l ≡ eo_se_fwd s 1 0)
+    × ((l : ℕ) → l < 2 → clane_f64 se11 l ≡ eo_se_fwd s 1 1)
+    × ((l : ℕ) → l < 2 → clane_f64 so00 l ≡ eo_so_fwd s 0 0)
+    × ((l : ℕ) → l < 2 → clane_f64 so01 l ≡ eo_so_fwd s 0 1)
+    × ((l : ℕ) → l < 2 → clane_f64 so10 l ≡ eo_so_fwd s 1 0)
+    × ((l : ℕ) → l < 2 → clane_f64 so11 l ≡ eo_so_fwd s 1 1)
 
-abbrev pub EoTrVecs :
-    List Float →
-    List Float → List Float → List Float → List Float →
-    List Float → List Float → List Float → List Float → Type 0
-EoTrVecs s te00 te01 te10 te11 to00 to01 to10 to11 =
-    ((l : ℕ) → l < 4 → clane_f64 te00 l ≡ eo_se_tr s 0 0)
-    × ((l : ℕ) → l < 4 → clane_f64 te01 l ≡ eo_se_tr s 0 1)
-    × ((l : ℕ) → l < 4 → clane_f64 te10 l ≡ eo_se_tr s 1 0)
-    × ((l : ℕ) → l < 4 → clane_f64 te11 l ≡ eo_se_tr s 1 1)
-    × ((l : ℕ) → l < 4 → clane_f64 to00 l ≡ eo_so_tr s 0 0)
-    × ((l : ℕ) → l < 4 → clane_f64 to01 l ≡ eo_so_tr s 0 1)
-    × ((l : ℕ) → l < 4 → clane_f64 to10 l ≡ eo_so_tr s 1 0)
-    × ((l : ℕ) → l < 4 → clane_f64 to11 l ≡ eo_so_tr s 1 1)
-
--- Packed 2-vector representation for 1-line AVX2 even-odd contraction:
+-- Packed 2-vector representation for 1-line tail even-odd contraction:
 --   c0 = [se00, se10, so00, so10],  c1 = [se01, se11, so01, so11]
 abbrev pub EoFwdPack : List Float → List Float → List Float → Type 0
 EoFwdPack s c0 c1 =
